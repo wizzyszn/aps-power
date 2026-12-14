@@ -1,0 +1,88 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+}
+const {
+  title,
+  description,
+  image = '/img/og.jpg',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://1aps.ca');
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Electrician',
+  '@id': 'https://1aps.ca/#business',
+  name: 'Apex Power Solution',
+  alternateName: 'Aps Power',
+  description:
+    'Licensed electrical contractor for commercial, industrial and residential work across Toronto and the Greater Toronto Area: service upgrades, 600V three-phase distribution, machine and equipment connections, fire alarm wiring, EV chargers.',
+  url: 'https://1aps.ca/',
+  telephone: '+1-905-703-9110',
+  email: 'info@1aps.ca',
+  image: 'https://1aps.ca/img/p1-1600.webp',
+  logo: 'https://1aps.ca/brand/apex-logo@720.png',
+  priceRange: 'Quoted per project',
+  areaServed: [
+    'Toronto', 'Mississauga', 'Brampton', 'Vaughan', 'Markham',
+    'Richmond Hill', 'Oakville', 'Etobicoke', 'North York', 'Scarborough',
+  ].map((name) => ({ '@type': 'City', name })),
+  address: { '@type': 'PostalAddress', addressRegion: 'ON', addressCountry: 'CA' },
+  knowsAbout: [
+    'Commercial electrical installation',
+    'Industrial power distribution',
+    '600V three-phase systems',
+    'Service and panel upgrades',
+    'Fire alarm wiring',
+    'EV charger installation',
+    'Testing and commissioning',
+  ],
+  sameAs: [
+    'https://www.instagram.com/apex.power.solution',
+    'https://www.facebook.com/61579632847989',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0e1013" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="icon" href="/brand/apex-mark.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/brand/apex-mark.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Apex Power Solution" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site ?? 'https://1aps.ca')} />
+    <meta property="og:image:alt" content="Apex Power Solution — switchboard and transformer on a commercial site in the GTA" />
+    <meta property="og:locale" content="en_CA" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(image, Astro.site ?? 'https://1aps.ca')} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body class="min-h-screen antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-live focus:px-4 focus:py-3 focus:text-ink focus:font-semibold"
+    >
+      Skip to content
+    </a>
+    <slot />
+  </body>
+</html>

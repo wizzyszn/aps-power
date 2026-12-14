@@ -1,0 +1,135 @@
+---
+type Project = {
+  plate: string;
+  title: string;
+  caption: string;
+  sector: string;
+  img: string;
+  alt: string;
+  span: string;
+  ratio: string;
+};
+
+const projects: Project[] = [
+  {
+    plate: 'P-01',
+    title: 'Switchboard and transformer staged',
+    caption: 'Open CPI switchboard section beside a dry-type transformer on a pallet, before setting.',
+    sector: 'Commercial',
+    img: 'p1',
+    alt: 'Open switchboard section with breakers and a grey dry-type transformer on a wooden pallet',
+    span: 'md:col-span-12',
+    ratio: 'aspect-[4/3] md:aspect-[2/1]',
+  },
+  {
+    plate: 'P-02',
+    title: 'Load centre bank on a block wall',
+    caption: 'Six Siemens load centres in a row, surface EMT, feeds labelled at each enclosure.',
+    sector: 'Commercial',
+    img: 'p2',
+    alt: 'Row of six Siemens grey load centre panels on a concrete block wall with surface metal conduit',
+    span: 'md:col-span-6',
+    ratio: 'aspect-[4/3]',
+  },
+  {
+    plate: 'P-03',
+    title: 'Fire alarm device rough-in',
+    caption: 'Device boxes on MC cable above a sprinkler riser, alarm valve and panel in the same room.',
+    sector: 'Life safety',
+    img: 'p3',
+    alt: 'Dozens of fire alarm device boxes on metal-clad cable above a red sprinkler valve and panel',
+    span: 'md:col-span-6',
+    ratio: 'aspect-[4/3]',
+  },
+  {
+    plate: 'P-04',
+    title: 'Machine control panel',
+    caption: 'Spool valves, terminal blocks and numbered ferrules inside a machine control cabinet.',
+    sector: 'Industrial',
+    img: 'p4',
+    alt: 'Interior of a machine control cabinet with pneumatic valves, blue terminal blocks and numbered wires',
+    span: 'md:col-span-6',
+    ratio: 'aspect-[4/3]',
+  },
+  {
+    plate: 'P-05',
+    title: 'Drive and roller line',
+    caption: 'Belt drive, motor and roller shaft under a production line frame, wired and guarded.',
+    sector: 'Industrial',
+    img: 'p5',
+    alt: 'Belt drive and electric motor driving a roller shaft under a machine frame',
+    span: 'md:col-span-6',
+    ratio: 'aspect-[4/3]',
+  },
+  {
+    plate: 'P-06',
+    title: 'Tempering line, plant floor',
+    caption: 'Glaston control cabinet, conveyor and mezzanine lighting on a glass tempering line.',
+    sector: 'Industrial',
+    img: 'p6',
+    alt: 'Industrial glass tempering line with a conveyor, mezzanine and a Glaston control cabinet',
+    span: 'md:col-span-12',
+    ratio: 'aspect-[4/3] md:aspect-[21/9]',
+  },
+];
+---
+
+<section id="work" class="scroll-mt-20 border-b border-hair py-16 md:py-24">
+  <div class="wrap">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl">
+        <p class="plate text-live">Site record</p>
+        <h2 class="mt-4 text-3xl font-semibold sm:text-4xl md:text-[2.75rem]">Photographs, not renders.</h2>
+        <p class="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-muted">
+          Panels, risers and plant floors from the Apex Power Solution feed. No client names, no
+          stock images, no model shots.
+        </p>
+      </div>
+      <a
+        href="https://www.instagram.com/apex.power.solution"
+        rel="noopener"
+        target="_blank"
+        class="btn btn-ghost self-start md:self-auto"
+      >
+        More on Instagram
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M3 11 11 3M5 3h6v6" />
+        </svg>
+      </a>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-5">
+      {
+        projects.map((p) => (
+          <figure class={`group ${p.span}`}>
+            <div class="relative overflow-hidden rounded-[3px] bg-slate ring-1 ring-hair">
+              <img
+                src={`/img/${p.img}-800.webp`}
+                srcset={`/img/${p.img}-800.webp 800w, /img/${p.img}-1600.webp 1600w`}
+                sizes="(min-width: 768px) 55vw, 92vw"
+                width="1600"
+                height="1200"
+                alt={p.alt}
+                loading="lazy"
+                decoding="async"
+                class={`${p.ratio} w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.015]`}
+              />
+            </div>
+            <figcaption class="mt-3 border-t border-hair pt-3">
+              <div class="flex items-center justify-between gap-3">
+                <span class="plate text-[0.625rem] text-live">{p.plate} / {p.sector}</span>
+              </div>
+              <h3 class="mt-1.5 text-[0.9375rem] font-semibold tracking-[-0.01em]">{p.title}</h3>
+              <p class="mt-1 max-w-[52ch] text-[0.8125rem] leading-snug text-muted">{p.caption}</p>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <p class="mt-8 max-w-3xl text-[0.8125rem] leading-relaxed text-muted">
+      Photographs supplied by Apex Power Solution and published on their own account. Captions
+      describe only what is visible in each image.
+    </p>
+  </div>
+</section>

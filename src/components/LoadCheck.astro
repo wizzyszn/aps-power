@@ -1,0 +1,227 @@
+---
+const loads = [
+  { id: 'ev', label: 'EV charger, Level 2', kw: 9.6, note: '40 A at 240 V' },
+  { id: 'range', label: 'Electric range', kw: 8, note: 'household' },
+  { id: 'dryer', label: 'Electric dryer', kw: 5.5, note: 'household' },
+  { id: 'hvac', label: 'Heat pump or A/C', kw: 6, note: 'outdoor unit' },
+  { id: 'tub', label: 'Hot tub', kw: 6, note: '240 V' },
+  { id: 'weld', label: 'Welder', kw: 7.5, note: 'shop' },
+  { id: 'kitchen', label: 'Commercial kitchen', kw: 12, note: 'one line' },
+  { id: 'rtu', label: 'Rooftop unit (RTU)', kw: 12, note: 'one unit' },
+  { id: 'light', label: 'Lighting & receptacles', kw: 2.4, note: 'per 1,000 sq ft' },
+];
+
+const voltages = [
+  { value: '240-1', label: '240 V · single phase', v: 240, phases: 1, services: [100, 125, 200, 320, 400] },
+  { value: '208-3', label: '208 V · three phase', v: 208, phases: 3, services: [100, 125, 200, 225, 400, 600] },
+  { value: '600-3', label: '600 V · three phase', v: 600, phases: 3, services: [400, 600, 800, 1200, 1600, 2000] },
+];
+---
+
+<section id="load" class="scroll-mt-20 border-b border-hair py-16 md:py-24">
+  <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-14">
+    <div class="lg:col-span-5">
+      <p class="plate text-live">Load check</p>
+      <h2 class="mt-4 text-3xl font-semibold sm:text-4xl">Is the service big enough?</h2>
+      <p class="mt-5 max-w-md text-[1.0625rem] leading-relaxed text-muted">
+        Add what the building will run. The tool totals the connected load and suggests the next
+        standard service size. It takes a minute, and the result travels with your enquiry.
+      </p>
+      <ul class="mt-7 space-y-3 text-[0.9375rem] text-muted">
+        <li class="flex gap-3">
+          <span class="mt-2 h-px w-5 shrink-0 bg-live" aria-hidden="true"></span>
+          Works for a house, a shop or a 600&nbsp;V plant upgrade.
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-2 h-px w-5 shrink-0 bg-live" aria-hidden="true"></span>
+          No prices. Size only — the price comes from the site walk.
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-2 h-px w-5 shrink-0 bg-live" aria-hidden="true"></span>
+          We confirm the number with a real load calculation before quoting.
+        </li>
+      </ul>
+    </div>
+
+    <div class="lg:col-span-7">
+      <div class="rounded-[4px] border border-hair bg-slate">
+        <div class="flex flex-col gap-3 border-b border-hair p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+          <div>
+            <p class="plate text-concrete">Service &amp; load check</p>
+            <p class="mt-1 text-[0.8125rem] text-muted">Indicative. Not a load calculation.</p>
+          </div>
+          <label class="flex w-full flex-col gap-1 sm:w-auto sm:flex-row sm:items-center sm:gap-2">
+            <span class="plate text-muted">System</span>
+            <select id="load-voltage" class="field !min-h-11 !w-full !py-2 !text-sm sm:!w-auto">
+              {voltages.map((v) => <option value={v.value}>{v.label}</option>)}
+            </select>
+          </label>
+        </div>
+
+        <fieldset class="p-4 sm:p-5">
+          <legend class="sr-only">Loads on the site</legend>
+          <ul class="grid gap-1 sm:grid-cols-2 sm:gap-x-5">
+            {
+              loads.map((load) => (
+                <li class="flex items-center justify-between gap-3 border-b border-hair/70 py-2.5 last:border-b-0">
+                  <span class="min-w-0">
+                    <span class="block text-[0.875rem] leading-tight text-concrete">{load.label}</span>
+                    <span class="plate block text-[0.5625rem] text-muted">{load.note} · {load.kw} kW</span>
+                  </span>
+                  <span class="flex shrink-0 items-center gap-1" data-stepper>
+                    <button
+                      type="button"
+                      class="grid h-9 w-9 place-items-center rounded-[2px] border border-hair text-muted transition-colors hover:border-live hover:text-live"
+                      data-step="-1"
+                      aria-label={`Remove one ${load.label}`}
+                    >−</button>
+                    <input
+                      id={`load-${load.id}`}
+                      type="number"
+                      inputmode="numeric"
+                      min="0"
+                      max="20"
+                      step="1"
+                      value="0"
+                      data-kw={load.kw}
+                      data-name={load.label}
+                      class="h-9 w-9 rounded-[2px] border border-transparent bg-transparent text-center text-[0.9375rem] tabular-nums text-concrete focus:border-live focus:outline-none"
+                      aria-label={`Quantity: ${load.label}`}
+                    />
+                    <button
+                      type="button"
+                      class="grid h-9 w-9 place-items-center rounded-[2px] border border-hair text-muted transition-colors hover:border-live hover:text-live"
+                      data-step="1"
+                      aria-label={`Add one ${load.label}`}
+                    >+</button>
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </fieldset>
+
+        <div class="border-t border-hair p-4 sm:p-5">
+          <div class="grid grid-cols-3 gap-3 sm:gap-4">
+            <div>
+              <p class="plate text-[0.5625rem] text-muted sm:text-[0.6875rem]">Connected load</p>
+              <p class="mt-1 text-xl font-semibold tabular-nums text-concrete sm:text-2xl">
+                <span id="load-kw">0.0</span><span class="ml-1 text-xs font-normal text-muted sm:text-sm">kW</span>
+              </p>
+            </div>
+            <div>
+              <p class="plate text-[0.5625rem] text-muted sm:text-[0.6875rem]">Current</p>
+              <p class="mt-1 text-xl font-semibold tabular-nums text-concrete sm:text-2xl">
+                <span id="load-amps">0</span><span class="ml-1 text-xs font-normal text-muted sm:text-sm">A</span>
+              </p>
+            </div>
+            <div>
+              <p class="plate text-[0.5625rem] text-muted sm:text-[0.6875rem]">Suggested service</p>
+              <p class="mt-1 text-xl font-semibold tabular-nums text-live sm:text-2xl">
+                <span id="load-service">—</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-col gap-3 border-t border-hair pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <p class="max-w-sm text-[0.75rem] leading-relaxed text-muted" id="load-note">
+              Adds connected loads at 0.9 power factor with 25% spare capacity. Ignores demand
+              factors, motor starting and utility rules.
+            </p>
+            <a href="#quote" id="load-send" class="btn btn-primary shrink-0 !min-h-11 !text-[0.875rem]">
+              Send this scope
+            </a>
+          </div>
+          <p class="sr-only" role="status" aria-live="polite" id="load-live"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const beauty = (n: number) => (Math.round(n * 10) / 10).toFixed(1);
+
+  const voltages = [
+    { value: '240-1', v: 240, phases: 1, services: [100, 125, 200, 320, 400] },
+    { value: '208-3', v: 208, phases: 3, services: [100, 125, 200, 225, 400, 600] },
+    { value: '600-3', v: 600, phases: 3, services: [400, 600, 800, 1200, 1600, 2000] },
+  ];
+
+  const select = document.getElementById('load-voltage') as HTMLSelectElement | null;
+  const inputs = Array.from(document.querySelectorAll<HTMLInputElement>('input[data-kw]'));
+  const kwOut = document.getElementById('load-kw');
+  const ampOut = document.getElementById('load-amps');
+  const serviceOut = document.getElementById('load-service');
+  const noteOut = document.getElementById('load-note');
+  const liveOut = document.getElementById('load-live');
+  const summaryField = document.getElementById('load-summary') as HTMLInputElement | null;
+
+  function current() {
+    const found = voltages.find((v) => v.value === select?.value) ?? voltages[0]!;
+    return found;
+  }
+
+  function compute() {
+    let kw = 0;
+    const chosen: string[] = [];
+    for (const input of inputs) {
+      const qty = Math.max(0, Math.min(20, Number(input.value) || 0));
+      if (qty > 0) {
+        const each = Number(input.dataset.kw);
+        kw += qty * each;
+        chosen.push(`${qty} × ${input.dataset.name}`);
+      }
+    }
+
+    const sys = current();
+    const factor = sys.phases === 3 ? Math.sqrt(3) : 1;
+    const amps = kw > 0 ? (kw * 1000) / (sys.v * factor * 0.9) : 0;
+    const required = amps * 1.25;
+    const size = sys.services.find((s) => s >= required);
+    const label = size ? `${size} A` : 'Over 2,000 A';
+
+    if (kwOut) kwOut.textContent = beauty(kw);
+    if (ampOut) ampOut.textContent = String(Math.round(amps));
+    if (serviceOut) serviceOut.textContent = kw > 0 ? label : '—';
+    if (noteOut) {
+      noteOut.textContent =
+        kw > 0
+          ? `${sys.value.replace('-', ' V, ').replace('1', 'single phase').replace('3', 'three phase')} · ${label}. Adds connected loads at 0.9 power factor with 25% spare. Ignores demand factors and motor starting.`
+          : 'Add a load to start. Ignores demand factors, motor starting and utility rules.';
+    }
+    if (liveOut) {
+      liveOut.textContent = kw > 0 ? `Suggested service ${label} for ${beauty(kw)} kilowatts.` : '';
+    }
+    if (summaryField) {
+      summaryField.value =
+        kw > 0
+          ? `Load check: ${beauty(kw)} kW connected (${Math.round(amps)} A) at ${sys.value.replace('-', ' V, ')} — suggested service ${label}. Loads: ${chosen.join(', ')}.`
+          : '';
+    }
+  }
+
+  for (const input of inputs) {
+    const stepper = input.closest('[data-stepper]');
+    stepper?.querySelectorAll<HTMLButtonElement>('button[data-step]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = (Number(input.value) || 0) + Number(btn.dataset.step);
+        input.value = String(Math.max(0, Math.min(20, next)));
+        compute();
+      });
+    });
+    input.addEventListener('input', compute);
+  }
+  select?.addEventListener('change', compute);
+
+  document.getElementById('load-send')?.addEventListener('click', () => {
+    const details = document.getElementById('details') as HTMLTextAreaElement | null;
+    const name = document.getElementById('name') as HTMLInputElement | null;
+    if (details && summaryField?.value && !details.value.includes('Load check:')) {
+      details.value = `${summaryField.value}\n\n${details.value}`.trim();
+    }
+    name?.focus({ preventScroll: true });
+  });
+
+  compute();
+</script>

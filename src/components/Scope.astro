@@ -1,0 +1,130 @@
+---
+type Scope = {
+  code: string;
+  title: string;
+  summary: string;
+  detail: string;
+  tags: string[];
+};
+
+const scopes: Scope[] = [
+  {
+    code: 'S-01',
+    title: 'Commercial fit-outs & renovations',
+    summary: 'Offices, retail, restaurants and clinics — from demolition to trim.',
+    detail:
+      'Electrical demolition and rewiring, new distribution, lighting layouts, device rough-in and trim. We work to the general contractor’s schedule, keep the ceiling clean and route raceway where it will not be seen.',
+    tags: ['Tenant fit-out', 'Lighting layout', 'Device rough-in', 'Underground conduit'],
+  },
+  {
+    code: 'S-02',
+    title: 'New services & service upgrades',
+    summary: '200 A houses to 600 V commercial services, coordinated with the utility.',
+    detail:
+      'Service entry and mast, meter base, main disconnect, grounding and bonding, feeder to the main panel, then energisation. We handle the utility coordination and the inspection.',
+    tags: ['200 A / 400 A / 600 V', 'Utility coordination', 'Meter base', 'Grounding'],
+  },
+  {
+    code: 'S-03',
+    title: 'Industrial power & machine connections',
+    summary: 'Three-phase distribution and equipment hookups for production floors.',
+    detail:
+      'Feeders, disconnects, motor and drive connections, control panel wiring and conveyor line power. We coordinate with the machine OEM, test, and commission the line before handover.',
+    tags: ['600 V three-phase', 'Motors & drives', 'Disconnects', 'OEM coordination'],
+  },
+  {
+    code: 'S-04',
+    title: 'Panels, switchboards & distribution',
+    summary: 'Load centre banks, panelboards and transformers, labelled and documented.',
+    detail:
+      'Switchboard setting, panel and load centre installation, transformer connections, EMT runs, junction boxes and feeders. Every circuit gets a schedule; every termination is torqued and recorded.',
+    tags: ['Switchboards', 'Load centres', 'Transformers', 'EMT & feeders'],
+  },
+  {
+    code: 'S-05',
+    title: 'Fire alarm & life safety wiring',
+    summary: 'Device rough-in, panel termination and wiring for alarm systems.',
+    detail:
+      'Device boxes, MC cable runs, panel termination and coordination with the verifying contractor and the inspector. We wire the system; verification stays with the certified verifying firm.',
+    tags: ['Device rough-in', 'Panel termination', 'Verifier coordination'],
+  },
+  {
+    code: 'S-06',
+    title: 'EV chargers & backup power',
+    summary: 'Level 2 charger circuits, UPS and battery backup systems.',
+    detail:
+      'A load check comes first: what the existing service can carry, and whether load management is needed. Then the circuit, the disconnect, and commissioning. UPS and battery backup systems are installed and tested on site.',
+    tags: ['Level 2 EV', 'Load check', 'UPS & battery backup', 'Commissioning'],
+  },
+  {
+    code: 'S-07',
+    title: 'Service calls & emergency response',
+    summary: 'Troubleshooting, repairs and maintenance on the 24/7 line.',
+    detail:
+      'Tripped mains, dead circuits, failed equipment, panel faults. We troubleshoot, repair and document what failed, so the next person knows what happened.',
+    tags: ['24/7 line', 'Troubleshooting', 'Repairs', 'Maintenance'],
+  },
+];
+---
+
+<section id="scope" class="scroll-mt-20 border-b border-hair py-16 md:py-24">
+  <div class="wrap">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl">
+        <p class="plate text-live">Scope schedule</p>
+        <h2 class="mt-4 text-3xl font-semibold sm:text-4xl md:text-[2.75rem]">Seven scopes. One crew, one standard.</h2>
+      </div>
+      <p class="max-w-sm text-sm leading-relaxed text-muted md:text-right">
+        Open a line to see what the work includes. If your job crosses two scopes, it is still one
+        quote and one point of contact.
+      </p>
+    </div>
+
+    <ul class="mt-10 border-t border-hair">
+      {
+        scopes.map((s) => (
+          <li class="border-b border-hair">
+            <details class="group">
+              <summary
+                class="grid cursor-pointer grid-cols-[auto_1fr_auto] items-start gap-x-4 gap-y-1 py-5 transition-colors hover:bg-slate/70 md:grid-cols-[4rem_1fr_18rem_auto] md:items-center md:gap-x-6 md:py-6"
+              >
+                <span class="plate pt-1 text-muted md:pt-0">{s.code}</span>
+                <span class="text-lg font-semibold tracking-[-0.02em] text-concrete md:text-xl">
+                  {s.title}
+                  <span class="mt-1 block max-w-md text-[0.875rem] font-normal leading-snug text-muted md:hidden">
+                    {s.summary}
+                  </span>
+                </span>
+                <span class="hidden max-w-xs text-[0.875rem] leading-snug text-muted md:block">{s.summary}</span>
+                <span
+                  class="mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-hair text-muted transition-colors group-open:border-live group-open:text-live md:mt-0"
+                  aria-hidden="true"
+                >
+                  <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.6" class="transition-transform group-open:rotate-45">
+                    <path d="M5.5 1v9M1 5.5h9" />
+                  </svg>
+                </span>
+              </summary>
+              <div class="grid gap-5 pb-6 md:grid-cols-[4rem_1fr] md:gap-x-6">
+                <span class="hidden md:block" aria-hidden="true"></span>
+                <div class="max-w-2xl">
+                  <p class="text-[0.9375rem] leading-relaxed text-muted">{s.detail}</p>
+                  <ul class="mt-4 flex flex-wrap gap-2">
+                    {s.tags.map((tag) => (
+                      <li class="plate rounded-[2px] border border-hair px-2 py-1 text-[0.625rem] text-muted">{tag}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-6 text-sm text-muted">
+      Need something not listed? Send the drawings or a photo of the space —
+      <a href="#quote" class="text-concrete underline decoration-live/60 underline-offset-4 hover:text-live">start the scope here</a>.
+    </p>
+  </div>
+</section>

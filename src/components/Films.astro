@@ -1,0 +1,121 @@
+---
+type Film = {
+  plate: string;
+  title: string;
+  caption: string;
+  sector: string;
+  src: string;
+  poster: string;
+  length: string;
+};
+
+const films: Film[] = [
+  {
+    plate: 'F-01',
+    title: 'Commercial build progress',
+    caption: 'Warehouse rough-in: ceiling services, boxes and material staged on site.',
+    sector: 'Commercial',
+    src: '/video/site-01.mp4',
+    poster: '/video/site-01.webp',
+    length: '0:18',
+  },
+  {
+    plate: 'F-02',
+    title: 'Overhead service and meter base',
+    caption: 'Meter base and service conduit set on a new wall, before closing in.',
+    sector: 'Residential',
+    src: '/video/site-02.mp4',
+    poster: '/video/site-02.webp',
+    length: '0:21',
+  },
+  {
+    plate: 'F-03',
+    title: 'Accessible apartment, before to after',
+    caption: 'An apartment renovation wired for accessible mounting heights.',
+    sector: 'Residential',
+    src: '/video/site-03.mp4',
+    poster: '/video/site-03.webp',
+    length: '0:21',
+  },
+  {
+    plate: 'F-04',
+    title: 'Office renovation, lighting and exit',
+    caption: 'Ceiling grid, lighting and exit signage in a commercial unit.',
+    sector: 'Commercial',
+    src: '/video/site-04.mp4',
+    poster: '/video/site-04.webp',
+    length: '0:19',
+  },
+];
+---
+
+<section id="films" class="scroll-mt-20 border-b border-hair bg-slate/40 py-16 md:py-24">
+  <div class="wrap">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl">
+        <p class="plate text-live">Site films</p>
+        <h2 class="mt-4 text-3xl font-semibold sm:text-4xl md:text-[2.75rem]">The work, moving.</h2>
+        <p class="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-muted">
+          Four clips from the Apex Power Solution feed. Sound removed, no autoplay — press play
+          when you want it and it stays in place.
+        </p>
+      </div>
+      <a
+        href="https://www.instagram.com/apex.power.solution"
+        rel="noopener"
+        target="_blank"
+        class="btn btn-ghost self-start md:self-auto"
+      >
+        Watch on Instagram
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M3 11 11 3M5 3h6v6" />
+        </svg>
+      </a>
+    </div>
+
+    <ul class="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:pb-0 lg:grid-cols-4 lg:gap-4">
+      {
+        films.map((film) => (
+          <li class="w-[76%] shrink-0 snap-start sm:w-auto sm:shrink">
+            <figure class="group">
+              <div class="relative overflow-hidden rounded-[3px] bg-ink ring-1 ring-hair">
+                <video
+                  class="block aspect-[9/16] w-full bg-ink object-cover"
+                  poster={film.poster}
+                  width="360"
+                  height="640"
+                  controls
+                  playsinline
+                  preload="none"
+                  muted
+                  loop
+                  aria-label={`${film.title} — silent site clip, ${film.length}`}
+                >
+                  <source src={film.src} type="video/mp4" />
+                  Your browser cannot play this video.
+                  <a href={film.src}>Open the clip</a>.
+                </video>
+                <span class="plate pointer-events-none absolute left-3 top-3 rounded-[2px] bg-ink/85 px-2 py-1 text-concrete backdrop-blur">
+                  {film.plate}
+                </span>
+              </div>
+              <figcaption class="mt-3 border-t border-hair pt-3">
+                <div class="flex items-center justify-between gap-3">
+                  <span class="plate text-[0.625rem] text-live">{film.sector}</span>
+                  <span class="plate text-[0.625rem] text-muted">Silent · {film.length}</span>
+                </div>
+                <h3 class="mt-1.5 text-[0.9375rem] font-semibold tracking-[-0.01em]">{film.title}</h3>
+                <p class="mt-1 max-w-[42ch] text-[0.8125rem] leading-snug text-muted">{film.caption}</p>
+              </figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-6 max-w-3xl text-[0.8125rem] leading-relaxed text-muted">
+      Their own footage, published on their account. Background audio is removed so the files stay
+      small; the clips play only after a tap, so they do not slow the page.
+    </p>
+  </div>
+</section>

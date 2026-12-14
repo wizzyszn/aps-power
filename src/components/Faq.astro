@@ -1,0 +1,74 @@
+---
+const faqs = [
+  {
+    q: 'What areas do you cover?',
+    a: 'Toronto and the Greater Toronto Area — Mississauga, Brampton, Vaughan, Markham, Richmond Hill, Etobicoke, North York, Scarborough and Oakville — plus surrounding Ontario sites. Call or text 905 703 9110 to check a specific address.',
+  },
+  {
+    q: 'Do you work with general contractors?',
+    a: 'Yes. Most of the work on this site came from fit-outs and new construction. We work from the drawing set, coordinate with the other trades, hit the inspection dates, and hand over as-builts, panel schedules and the inspection certificate.',
+  },
+  {
+    q: 'Do you arrange the permit and the inspection?',
+    a: 'Permitted electrical work in Ontario goes through the Electrical Safety Authority. We arrange the permit and the inspection as part of the scope, and the certificate is part of the close-out package.',
+  },
+  {
+    q: 'Can you upgrade a house to 200 A?',
+    a: 'Yes. Service entry and mast, meter base, main disconnect, grounding, and the feeder to the new panel. If the utility has to change the service drop, we coordinate that. We also check whether 200 A is genuinely needed before you pay for it.',
+  },
+  {
+    q: 'Do you install EV chargers?',
+    a: 'Level 2 chargers, on dedicated circuits. We start with a load check on the existing service — sometimes the panel has room, sometimes load management is the cheaper answer. Outdoor runs are done in conduit.',
+  },
+  {
+    q: 'Do you connect industrial machines?',
+    a: 'Yes: three-phase feeders, disconnects, motor and drive connections, and control panel wiring, up to 600 V. We coordinate with the machine OEM, test, and commission the line before handover.',
+  },
+  {
+    q: 'What does a job cost?',
+    a: 'There is no price list, because the price depends on the service size, the run lengths and the site. Send the drawings or book a walk-through and you get a written scope and a price before work starts.',
+  },
+  {
+    q: 'What happens on an emergency call?',
+    a: 'Call or text 905 703 9110. The line is answered 24/7 for service calls. Send a photo of the panel or the fault if you can — it saves a trip.',
+  },
+];
+---
+
+<section id="faq" class="scroll-mt-20 border-b border-hair bg-slate/40 py-16 md:py-24">
+  <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-14">
+    <div class="lg:col-span-4">
+      <p class="plate text-live">Questions</p>
+      <h2 class="mt-4 text-3xl font-semibold sm:text-4xl">Asked before the first site walk.</h2>
+      <p class="mt-5 max-w-sm text-[1.0625rem] leading-relaxed text-muted">
+        Short answers here. Longer ones on the phone, with the drawings in front of us.
+      </p>
+      <a href="tel:+19057039110" class="mt-6 inline-flex items-center gap-2 font-mono text-[0.9375rem] text-concrete hover:text-live">
+        <span class="h-1.5 w-1.5 rounded-full bg-live" aria-hidden="true"></span>
+        905 703 9110
+      </a>
+    </div>
+
+    <div class="lg:col-span-8">
+      <ul class="border-t border-hair">
+        {
+          faqs.map((item) => (
+            <li class="border-b border-hair">
+              <details class="group">
+                <summary class="flex cursor-pointer items-start justify-between gap-6 py-5">
+                  <span class="text-[1.0625rem] font-semibold tracking-[-0.01em] text-concrete md:text-lg">{item.q}</span>
+                  <span class="mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full border border-hair text-muted transition-colors group-open:border-live group-open:text-live" aria-hidden="true">
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" class="transition-transform group-open:rotate-45">
+                      <path d="M5 1v8M1 5h8" />
+                    </svg>
+                  </span>
+                </summary>
+                <p class="max-w-2xl pb-6 pr-8 text-[0.9375rem] leading-relaxed text-muted">{item.a}</p>
+              </details>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
