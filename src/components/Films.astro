@@ -49,15 +49,13 @@ const films: Film[] = [
 ];
 ---
 
-<section id="films" class="scroll-mt-20 border-b border-hair bg-slate/40 py-16 md:py-24">
+<section id="films" class="scroll-mt-20 bg-slate py-16 md:py-24">
   <div class="wrap">
     <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div class="max-w-2xl">
-        <p class="plate text-live">Site films</p>
-        <h2 class="mt-4 text-3xl font-semibold sm:text-4xl md:text-[2.75rem]">The work, moving.</h2>
+        <h2 class="text-3xl font-semibold sm:text-4xl md:text-[2.75rem]">Site videos</h2>
         <p class="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-muted">
-          Four clips from the Apex Power Solution feed. Sound removed, no autoplay — press play
-          when you want it and it stays in place.
+          Four silent clips from Apex job sites. Select a video to play it.
         </p>
       </div>
       <a
@@ -89,20 +87,20 @@ const films: Film[] = [
                   preload="none"
                   muted
                   loop
-                  aria-label={`${film.title} — silent site clip, ${film.length}`}
+                  aria-label={`${film.title}, silent site clip, ${film.length}`}
                 >
                   <source src={film.src} type="video/mp4" />
                   Your browser cannot play this video.
                   <a href={film.src}>Open the clip</a>.
                 </video>
-                <span class="plate pointer-events-none absolute left-3 top-3 rounded-[2px] bg-ink/85 px-2 py-1 text-concrete backdrop-blur">
+                <span class="plate pointer-events-none absolute left-3 top-3 rounded-[2px] bg-ink px-2 py-1 text-concrete">
                   {film.plate}
                 </span>
               </div>
-              <figcaption class="mt-3 border-t border-hair pt-3">
+              <figcaption class="mt-3">
                 <div class="flex items-center justify-between gap-3">
-                  <span class="plate text-[0.625rem] text-live">{film.sector}</span>
-                  <span class="plate text-[0.625rem] text-muted">Silent · {film.length}</span>
+                  <span class="plate text-xs text-concrete">{film.sector}</span>
+                  <span class="plate text-xs text-muted">Silent, {film.length}</span>
                 </div>
                 <h3 class="mt-1.5 text-[0.9375rem] font-semibold tracking-[-0.01em]">{film.title}</h3>
                 <p class="mt-1 max-w-[42ch] text-[0.8125rem] leading-snug text-muted">{film.caption}</p>

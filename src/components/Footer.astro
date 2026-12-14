@@ -18,13 +18,12 @@ const year = new Date().getFullYear();
           />
           <span class="flex flex-col leading-none">
             <span class="text-[1.125rem] font-bold tracking-[0.14em] text-concrete">APEX</span>
-            <span class="plate mt-1 text-[0.5625rem] tracking-[0.2em] text-muted">Power Solution</span>
+            <span class="plate mt-1 text-xs text-muted">Power Solution</span>
           </span>
         </span>
         <p class="mt-4 max-w-xs text-[0.9375rem] leading-relaxed text-muted">
           Commercial, industrial and residential electrical work across Toronto and the GTA.
         </p>
-        <p class="plate mt-5 text-[0.625rem] text-muted">Driven by trust. Powered by knowledge.</p>
       </div>
 
       <div class="md:col-span-3">
@@ -63,33 +62,8 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="mt-10 flex flex-col gap-2 border-t border-hair pt-5 sm:flex-row sm:items-center sm:justify-between">
-      <p class="plate text-[0.625rem] text-muted">© {year} Apex Power Solution · Ontario, Canada</p>
-      <p class="plate text-[0.625rem] text-muted">Serving Toronto &amp; the GTA</p>
+      <p class="plate text-xs text-muted">© {year} Apex Power Solution, Ontario, Canada</p>
+      <p class="plate text-xs text-muted">Serving Toronto &amp; the GTA</p>
     </div>
   </div>
 </footer>
-
-<div
-  id="mobile-bar"
-  class="fixed inset-x-0 bottom-0 z-30 translate-y-full border-t border-hair bg-ink/95 p-3 backdrop-blur transition-transform duration-300 md:hidden"
->
-  <div class="flex gap-2">
-    <a href="tel:+19057039110" class="btn btn-ghost flex-1 !min-h-12 !text-[0.875rem]">Call or text</a>
-    <a href="#quote" class="btn btn-primary flex-1 !min-h-12 !text-[0.875rem]">Send scope</a>
-  </div>
-</div>
-<div class="h-20 md:hidden" aria-hidden="true"></div>
-
-<script>
-  const bar = document.getElementById('mobile-bar');
-  let shown = false;
-  const update = () => {
-    if (!bar) return;
-    const next = window.scrollY > 520;
-    if (next === shown) return;
-    shown = next;
-    bar.classList.toggle('translate-y-full', !next);
-  };
-  update();
-  window.addEventListener('scroll', update, { passive: true });
-</script>

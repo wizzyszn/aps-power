@@ -12,17 +12,16 @@ const loads = [
 ];
 
 const voltages = [
-  { value: '240-1', label: '240 V · single phase', v: 240, phases: 1, services: [100, 125, 200, 320, 400] },
-  { value: '208-3', label: '208 V · three phase', v: 208, phases: 3, services: [100, 125, 200, 225, 400, 600] },
-  { value: '600-3', label: '600 V · three phase', v: 600, phases: 3, services: [400, 600, 800, 1200, 1600, 2000] },
+  { value: '240-1', label: '240 V, single phase', v: 240, phases: 1, services: [100, 125, 200, 320, 400] },
+  { value: '208-3', label: '208 V, three phase', v: 208, phases: 3, services: [100, 125, 200, 225, 400, 600] },
+  { value: '600-3', label: '600 V, three phase', v: 600, phases: 3, services: [400, 600, 800, 1200, 1600, 2000] },
 ];
 ---
 
-<section id="load" class="scroll-mt-20 border-b border-hair py-16 md:py-24">
+<section id="load" class="scroll-mt-20 py-16 md:py-24">
   <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-14">
     <div class="lg:col-span-5">
-      <p class="plate text-live">Load check</p>
-      <h2 class="mt-4 text-3xl font-semibold sm:text-4xl">Is the service big enough?</h2>
+      <h2 class="text-3xl font-semibold sm:text-4xl">Is the service big enough?</h2>
       <p class="mt-5 max-w-md text-[1.0625rem] leading-relaxed text-muted">
         Add what the building will run. The tool totals the connected load and suggests the next
         standard service size. It takes a minute, and the result travels with your enquiry.
@@ -34,11 +33,11 @@ const voltages = [
         </li>
         <li class="flex gap-3">
           <span class="mt-2 h-px w-5 shrink-0 bg-live" aria-hidden="true"></span>
-          No prices. Size only — the price comes from the site walk.
+          Pricing follows the site walk.
         </li>
         <li class="flex gap-3">
           <span class="mt-2 h-px w-5 shrink-0 bg-live" aria-hidden="true"></span>
-          We confirm the number with a real load calculation before quoting.
+          Apex confirms the number with a real load calculation before quoting.
         </li>
       </ul>
     </div>
@@ -66,12 +65,12 @@ const voltages = [
                 <li class="flex items-center justify-between gap-3 border-b border-hair/70 py-2.5 last:border-b-0">
                   <span class="min-w-0">
                     <span class="block text-[0.875rem] leading-tight text-concrete">{load.label}</span>
-                    <span class="plate block text-[0.5625rem] text-muted">{load.note} · {load.kw} kW</span>
+                    <span class="plate block text-xs text-muted">{load.note}, {load.kw} kW</span>
                   </span>
                   <span class="flex shrink-0 items-center gap-1" data-stepper>
                     <button
                       type="button"
-                      class="grid h-9 w-9 place-items-center rounded-[2px] border border-hair text-muted transition-colors hover:border-live hover:text-live"
+                      class="grid h-11 w-11 place-items-center rounded-[2px] border border-control text-muted hover:border-live hover:text-live"
                       data-step="-1"
                       aria-label={`Remove one ${load.label}`}
                     >−</button>
@@ -85,12 +84,12 @@ const voltages = [
                       value="0"
                       data-kw={load.kw}
                       data-name={load.label}
-                      class="h-9 w-9 rounded-[2px] border border-transparent bg-transparent text-center text-[0.9375rem] tabular-nums text-concrete focus:border-live focus:outline-none"
+                      class="h-11 w-11 rounded-[2px] border border-transparent bg-transparent text-center text-[0.9375rem] tabular-nums text-concrete focus:border-live focus:outline-none"
                       aria-label={`Quantity: ${load.label}`}
                     />
                     <button
                       type="button"
-                      class="grid h-9 w-9 place-items-center rounded-[2px] border border-hair text-muted transition-colors hover:border-live hover:text-live"
+                      class="grid h-11 w-11 place-items-center rounded-[2px] border border-control text-muted hover:border-live hover:text-live"
                       data-step="1"
                       aria-label={`Add one ${load.label}`}
                     >+</button>
@@ -104,19 +103,19 @@ const voltages = [
         <div class="border-t border-hair p-4 sm:p-5">
           <div class="grid grid-cols-3 gap-3 sm:gap-4">
             <div>
-              <p class="plate text-[0.5625rem] text-muted sm:text-[0.6875rem]">Connected load</p>
+              <p class="plate text-xs text-muted">Connected load</p>
               <p class="mt-1 text-xl font-semibold tabular-nums text-concrete sm:text-2xl">
                 <span id="load-kw">0.0</span><span class="ml-1 text-xs font-normal text-muted sm:text-sm">kW</span>
               </p>
             </div>
             <div>
-              <p class="plate text-[0.5625rem] text-muted sm:text-[0.6875rem]">Current</p>
+              <p class="plate text-xs text-muted">Current</p>
               <p class="mt-1 text-xl font-semibold tabular-nums text-concrete sm:text-2xl">
                 <span id="load-amps">0</span><span class="ml-1 text-xs font-normal text-muted sm:text-sm">A</span>
               </p>
             </div>
             <div>
-              <p class="plate text-[0.5625rem] text-muted sm:text-[0.6875rem]">Suggested service</p>
+              <p class="plate text-xs text-muted">Suggested service</p>
               <p class="mt-1 text-xl font-semibold tabular-nums text-live sm:text-2xl">
                 <span id="load-service">—</span>
               </p>
@@ -187,7 +186,7 @@ const voltages = [
     if (noteOut) {
       noteOut.textContent =
         kw > 0
-          ? `${sys.value.replace('-', ' V, ').replace('1', 'single phase').replace('3', 'three phase')} · ${label}. Adds connected loads at 0.9 power factor with 25% spare. Ignores demand factors and motor starting.`
+          ? `${sys.value.replace('-', ' V, ').replace('1', 'single phase').replace('3', 'three phase')}, ${label}. Adds connected loads at 0.9 power factor with 25% spare. Ignores demand factors and motor starting.`
           : 'Add a load to start. Ignores demand factors, motor starting and utility rules.';
     }
     if (liveOut) {
@@ -196,7 +195,7 @@ const voltages = [
     if (summaryField) {
       summaryField.value =
         kw > 0
-          ? `Load check: ${beauty(kw)} kW connected (${Math.round(amps)} A) at ${sys.value.replace('-', ' V, ')} — suggested service ${label}. Loads: ${chosen.join(', ')}.`
+          ? `Load check: ${beauty(kw)} kW connected (${Math.round(amps)} A) at ${sys.value.replace('-', ' V, ')}, suggested service ${label}. Loads: ${chosen.join(', ')}.`
           : '';
     }
   }

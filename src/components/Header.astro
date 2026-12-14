@@ -1,7 +1,7 @@
 ---
 const nav = [
   { href: '#scope', label: 'Scope' },
-  { href: '#system', label: 'How it runs' },
+  { href: '#load', label: 'Load check' },
   { href: '#work', label: 'Work' },
   { href: '#films', label: 'Films' },
   { href: '#process', label: 'Process' },
@@ -9,9 +9,9 @@ const nav = [
 ];
 ---
 
-<header class="sticky top-0 z-40 border-b border-hair bg-ink/92 backdrop-blur-md">
+<header class="sticky top-0 z-40 border-b border-hair bg-ink">
   <div class="wrap flex h-16 items-center justify-between gap-3 md:h-20">
-    <a href="/" class="flex items-center gap-2.5 py-2" aria-label="Apex Power Solution — home">
+    <a href="/" class="flex items-center gap-2.5 py-2" aria-label="Apex Power Solution, home">
       <img
         src="/brand/apex-mark.png"
         width="160"
@@ -23,17 +23,17 @@ const nav = [
       />
       <span class="flex flex-col leading-none">
         <span class="text-[1rem] font-bold tracking-[0.14em] text-concrete md:text-[1.0625rem]">APEX</span>
-        <span class="plate mt-1 text-[0.5rem] tracking-[0.2em] text-muted md:text-[0.5625rem]">Power Solution</span>
+        <span class="plate mt-1 text-xs text-muted">Power Solution</span>
       </span>
     </a>
 
     <nav aria-label="Sections" class="hidden lg:block">
-      <ul class="flex items-center gap-7">
+      <ul class="flex items-center gap-4">
         {nav.map((item) => (
           <li>
             <a
               href={item.href}
-              class="text-[0.875rem] text-muted transition-colors hover:text-concrete focus-visible:text-concrete"
+              class="text-[0.875rem] text-muted hover:text-concrete focus-visible:text-concrete"
             >{item.label}</a>
           </li>
         ))}
@@ -43,13 +43,13 @@ const nav = [
     <div class="flex items-center gap-2">
       <a
         href="tel:+19057039110"
-        class="hidden items-center gap-2 rounded-[3px] px-2 py-2 font-mono text-[0.8125rem] text-concrete transition-colors hover:text-live md:inline-flex"
+        class="hidden items-center gap-2 rounded-[3px] px-2 py-2 font-mono text-[0.8125rem] text-concrete hover:text-live xl:inline-flex"
       >
         <span class="h-1.5 w-1.5 rounded-full bg-live" aria-hidden="true"></span>
         905 703 9110
       </a>
       <a href="#quote" class="btn btn-primary !min-h-11 !px-3 !text-[0.8125rem] sm:!px-4 sm:!text-[0.875rem]">
-        <span class="sm:hidden">Quote</span><span class="hidden sm:inline">Send your scope</span>
+        <span class="sm:hidden">Quote</span><span class="hidden sm:inline">Request a quote</span>
       </a>
       <button
         id="nav-toggle"
@@ -74,7 +74,7 @@ const nav = [
         </li>
       ))}
       <li class="col-span-2 mt-1 border-t border-hair pt-2">
-        <a href="tel:+19057039110" class="flex min-h-11 items-center font-mono text-sm text-live">Call or text 905 703 9110</a>
+        <a href="tel:+19057039110" class="flex min-h-11 items-center font-mono text-sm text-concrete">Call 905 703 9110</a>
       </li>
     </ul>
   </nav>
@@ -92,8 +92,20 @@ const nav = [
     panel.addEventListener('click', (event) => {
       if ((event.target as HTMLElement).closest('a')) {
         panel.classList.add('hidden');
+        toggle.setAttribute('aria-label', 'Open menu');
         toggle.setAttribute('aria-expanded', 'false');
       }
     });
   }
+  const links = document.querySelectorAll<HTMLAnchorElement>('nav a[href^="#"]');
+  function markSection() {
+    const current = Array.from(document.querySelectorAll('main section[id]'))
+      .filter(section => section.getBoundingClientRect().top <= 120).pop();
+    links.forEach(link => {
+      if (current && link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  markSection();
+  window.addEventListener('scroll', markSection, { passive: true });
 </script>

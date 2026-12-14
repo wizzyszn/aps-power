@@ -15,20 +15,19 @@ const services = [
 <section id="quote" class="scroll-mt-20 py-16 md:py-24">
   <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-14">
     <div class="lg:col-span-7">
-      <p class="plate text-live">Send your scope</p>
-      <h2 class="mt-4 text-3xl font-semibold sm:text-4xl md:text-[2.75rem]">
-        Tell us what the building has to do.
+      <h2 class="text-3xl font-semibold sm:text-4xl md:text-[2.75rem]">
+        Request a quote
       </h2>
       <p class="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-muted">
         A few lines are enough to start. Send the address, the service size if you know it, and what
-        you want to run. We reply with the next step — usually a walk-through.
+        you want to run. Apex replies with the next step, usually a walk-through.
       </p>
 
       <form id="scope-form" class="mt-8" novalidate>
         <div class="grid gap-4 sm:grid-cols-2">
           <div>
             <label class="label" for="name">Name</label>
-            <input class="field" id="name" name="name" type="text" autocomplete="name" required placeholder="Your name" />
+            <input class="field" id="name" name="name" type="text" autocomplete="name" required />
           </div>
           <div>
             <label class="label" for="phone">Phone</label>
@@ -65,20 +64,20 @@ const services = [
 
         <div class="mt-5 flex flex-col gap-3 sm:flex-row">
           <button type="submit" class="btn btn-primary" data-channel="whatsapp">
-            Send on WhatsApp
+            Open WhatsApp
             <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
               <path d="M3 12 12 3M5.5 3H12v6.5" />
             </svg>
           </button>
-          <button type="submit" class="btn btn-ghost" data-channel="email">Send by email</button>
+          <button type="submit" class="btn btn-ghost" data-channel="email">Open email draft</button>
         </div>
 
         <p class="mt-4 max-w-lg text-[0.8125rem] leading-relaxed text-muted">
           This form opens WhatsApp or your email app with the details already written out. Nothing is
           stored on this website. Prefer to talk?
-          <a href="tel:+19057039110" class="text-concrete underline decoration-live/60 underline-offset-4 hover:text-live">Call or text 905 703 9110</a>.
+          <a href="tel:+19057039110" class="text-concrete underline decoration-live/60 underline-offset-4 hover:text-live">Call 905 703 9110</a>.
         </p>
-        <p id="form-status" role="status" aria-live="polite" class="mt-3 text-[0.875rem] text-live"></p>
+        <p id="form-status" role="status" aria-live="polite" class="mt-3 text-[0.875rem] text-concrete"></p>
       </form>
     </div>
 
@@ -98,9 +97,9 @@ const services = [
         </div>
         <div class="border-b border-hair p-5 sm:p-6">
           <p class="plate text-muted">Follow the work</p>
-          <div class="mt-3 flex flex-col gap-2 text-[0.9375rem]">
-            <a href="https://www.instagram.com/apex.power.solution" rel="noopener" target="_blank" class="text-concrete hover:text-live">Instagram — @apex.power.solution</a>
-            <a href="https://www.facebook.com/61579632847989" rel="noopener" target="_blank" class="text-concrete hover:text-live">Facebook — Aps Power</a>
+          <div class="mt-3 flex flex-col gap-2 text-base">
+            <a href="https://www.instagram.com/apex.power.solution" rel="noopener" target="_blank" class="text-concrete hover:text-live">Instagram, @apex.power.solution</a>
+            <a href="https://www.facebook.com/61579632847989" rel="noopener" target="_blank" class="text-concrete hover:text-live">Facebook, Aps Power</a>
           </div>
         </div>
         <div class="p-5 sm:p-6">
@@ -127,7 +126,7 @@ const services = [
 
   function compose() {
     const lines = [
-      `Scope request — ${value('service')}`,
+      `Scope request, ${value('service')}`,
       `Site: ${value('site')}`,
       `Name: ${value('name')}`,
       `Phone: ${value('phone')}`,
@@ -141,26 +140,53 @@ const services = [
     return lines.join('\n');
   }
 
+  const fields = Array.from(document.querySelectorAll<HTMLInputElement>('#scope-form input:not([type=hidden])'));
+  function validate(field: HTMLInputElement) {
+    const text = field.value.trim();
+    const message = field.id === 'name' && !text ? 'Enter your name.'
+      : field.id === 'phone' && (!/^[+() .0-9-]+$/.test(text) || !/^\d{10,15}$/.test(text.replace(/\D/g, '')))
+      ? 'Enter a phone number with area code.'
+      : !field.validity.valid ? 'Enter an email like name@example.ca.' : '';
+    field.setAttribute('aria-invalid', String(Boolean(message)));
+    document.getElementById(field.id + '-error')!.textContent = message;
+    return !message;
+  }
+  fields.forEach(field => {
+    const error = document.createElement('p');
+    error.id = field.id + '-error';
+    error.setAttribute('role', 'alert');
+    field.after(error);
+    field.setAttribute('aria-describedby', error.id);
+    field.addEventListener('blur', () => validate(field));
+    field.addEventListener('input', () => {
+      if (field.getAttribute('aria-invalid') === 'true') validate(field);
+    });
+  });
+  form?.addEventListener('input', () => { if (status) status.textContent = ''; });
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
     const channel = (event.submitter as HTMLButtonElement | null)?.dataset.channel ?? 'whatsapp';
 
-    if (!value('name') || !value('phone')) {
-      form.reportValidity();
-      if (status) status.textContent = 'Add your name and a phone number so we can reply.';
+    const invalid = fields.filter(field => !validate(field));
+    if (invalid[0]) {
+      invalid[0].focus();
       return;
     }
+    const buttons = form.querySelectorAll('button');
+    buttons.forEach(button => button.disabled = true);
+    if (status) status.textContent = 'Preparing draft…';
+    setTimeout(() => buttons.forEach(button => button.disabled = false), 1000);
 
     const message = compose();
     if (channel === 'email') {
-      const href = `mailto:${EMAIL}?subject=${encodeURIComponent('Scope request — Apex Power Solution')}&body=${encodeURIComponent(message)}`;
+      const href = `mailto:${EMAIL}?subject=${encodeURIComponent('Scope request, Apex Power Solution')}&body=${encodeURIComponent(message)}`;
       window.location.href = href;
-      if (status) status.textContent = 'Your email app should open with the scope written out.';
+      if (status) status.textContent = 'Draft ready. Send it in your email app or contact info@1aps.ca directly.';
       return;
     }
 
     const href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
     window.open(href, '_blank', 'noopener');
-    if (status) status.textContent = 'WhatsApp opened with your scope. Press send to reach us.';
+    if (status) status.textContent = 'Draft ready. Press send in WhatsApp or call if the app didn’t open.';
   });
 </script>

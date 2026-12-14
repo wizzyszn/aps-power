@@ -1,25 +1,21 @@
 ---
 const stages = [
   {
-    code: '01',
     title: 'Utility & service entrance',
     body: 'Utility coordination, service mast, meter base, main disconnect, grounding.',
     meta: 'Where the building meets the grid',
   },
   {
-    code: '02',
     title: 'Main switchboard',
     body: 'Sized to the calculated load, set, terminated, labelled and inspected.',
     meta: 'Capacity decided before steel goes in',
   },
   {
-    code: '03',
     title: 'Distribution',
     body: 'Panels, feeders, transformers, EMT runs and junction boxes across the floor.',
     meta: 'One schedule per panel',
   },
   {
-    code: '04',
     title: 'Loads on site',
     body: 'Motors and drives, RTUs, EV chargers, lighting, fire alarm devices.',
     meta: 'Tested, then energised',
@@ -27,16 +23,15 @@ const stages = [
 ];
 ---
 
-<section id="system" class="scroll-mt-20 overflow-hidden border-b border-hair bg-slate/40 py-16 md:py-24">
+<section id="system" class="scroll-mt-20 overflow-hidden bg-slate py-16 md:py-24">
   <div class="wrap">
     <div class="max-w-3xl">
-      <p class="plate text-live">System</p>
-      <h2 class="mt-4 text-3xl font-semibold sm:text-4xl md:text-[2.75rem]">
-        One line, drawn before anything is wired.
+      <h2 class="text-3xl font-semibold sm:text-4xl md:text-[2.75rem]">
+        How power reaches your equipment
       </h2>
       <p class="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-muted">
-        Every job is a chain: utility, service, switchboard, distribution, loads. We size each link
-        before we touch the wall — that is why the panels are labelled and the cabinets close.
+        Every job is a chain: utility, service, switchboard, distribution, loads. Apex sizes each link
+        before installation. That is why the panels are labelled and the cabinets close.
       </p>
     </div>
 
@@ -50,19 +45,18 @@ const stages = [
             />
             <span
               class="line-seg-v absolute left-0 top-0 h-full w-px bg-live/60 lg:hidden"
-              style={`transition-delay:${index * 180}ms`}
+              style={`transition-delay:${index * 50}ms`}
               aria-hidden="true"
             />
             <span
               class="line-seg absolute left-0 top-0 hidden h-px w-full bg-live/60 lg:block"
-              style={`transition-delay:${index * 260}ms`}
+              style={`transition-delay:${index * 50}ms`}
               aria-hidden="true"
             />
             <div class="lg:pt-7">
-              <p class="plate text-muted">{stage.code} / 04</p>
               <h3 class="mt-2 max-w-[16ch] text-xl font-semibold tracking-[-0.02em]">{stage.title}</h3>
               <p class="mt-2 max-w-[32ch] text-[0.9375rem] leading-relaxed text-muted lg:max-w-none">{stage.body}</p>
-              <p class="plate mt-4 max-w-[26ch] text-[0.625rem] text-live/85">{stage.meta}</p>
+              <p class="plate mt-4 max-w-[26ch] text-xs text-muted">{stage.meta}</p>
             </div>
           </li>
         ))
@@ -82,12 +76,12 @@ const stages = [
   .line-seg {
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 700ms cubic-bezier(0.3, 0.7, 0.2, 1);
+    transition: transform 250ms cubic-bezier(0.3, 0.7, 0.2, 1);
   }
   .line-seg-v {
     transform: scaleY(0);
     transform-origin: top;
-    transition: transform 700ms cubic-bezier(0.3, 0.7, 0.2, 1);
+    transition: transform 250ms cubic-bezier(0.3, 0.7, 0.2, 1);
   }
   :global(#line.in) .line-seg {
     transform: scaleX(1);
