@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="302 359 416 416" role="img" aria-label="Apex Power Solution">
+  <defs>
+    <path id="pins" fill-rule="evenodd" d="M570 535 625 503a20 20 0 1 1 6 15l-55 32z
+      M646 496a9 9 0 1 0 .1 0Z
+      M593 590 632 567h39a20 20 0 1 1 2 15h-36l-39 24z
+      M690 561a9 9 0 1 0 .1 0Z
+      M613 634h55a21 21 0 1 1 1 17h-50z
+      M687 633a9 9 0 1 0 .1 0Z"/>
+  </defs>
+  <g id="emblem" stroke-linejoin="round">
+    <use href="#pins" x="-6" y="8" fill="#422800" stroke="#100e0b" stroke-width="6"/>
+    <use href="#pins" fill="#ffd326" stroke="#130f0b" stroke-width="4"/>
+    <use href="#pins" fill="none" stroke="#fff6a2" stroke-width="2"/>
+    <path fill="#140f09" stroke="#100d09" stroke-width="4" d="M311 706 429 405 453 387 536 397 638 692 616 705H483l54-70-53-155-66 167 28 34-29 25Z"/>
+    <path fill="#5b3502" d="M312 705 430 406 449 392 331 689ZM336 689h104l-23 14H318ZM505 690h130l-19 13H489ZM484 477l14-43 49 160-14 30Z"/>
+    <path fill="#ffda21" stroke="#fff3a1" stroke-width="3" d="M354 677 465 390 535 398 631 680H517l30-35h34l-82-222-82 206h47l-24 48Z"/>
+    <path fill="#fff18a" d="M465 393 533 400 624 660 544 496 520 479 499 423 473 476 438 465Z"/>
+    <path fill="#b27900" d="M354 677 434 472 461 509 415 631h47l-23 46ZM518 679l28-32 81 31Z"/>
+    <path fill="#784604" d="M355 676 402 557l14 74 23 45Z"/>
+    <path fill="none" stroke="#ffdf60" stroke-width="2" d="M450 391 330 691l-16 13M332 689h109M508 689h125M498 444l61 195"/>
+    <path fill="#140f09" stroke="#100d09" stroke-width="3" d="M558 460 428 621h46l-36 119 140-181-54 10Z"/>
+    <path fill="#ffda21" stroke="#fff49a" stroke-width="2" d="M553 473 479 591h31l-59 129 105-149h-38Z"/>
+    <path fill="#fff6a2" d="M553 473 518 571 555 571 521 608 532 578 511 578Z"/>
+    <path fill="#ac7000" d="M480 590 546 484 495 589ZM452 717l58-126 6 22Z"/>
+    <path fill="none" stroke="#ffe180" stroke-width="1.5" d="M479 591 438 612h48M443 730l55-129"/>
+  </g>
+</svg>

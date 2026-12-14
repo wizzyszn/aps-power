@@ -1,98 +1,100 @@
 ---
 const stages = [
   {
-    title: 'Utility & service entrance',
-    body: 'Utility coordination, service mast, meter base, main disconnect, grounding.',
-    meta: 'Where the building meets the grid',
+    title: 'Service entrance',
+    body: 'Power enters the building through the utility connection, meter and main disconnect.',
+    icon: 'M6 32 15 4h6l9 28M10 21h16M4 11h28M8 11v4m20-4v4M10 32l15-11M26 32 11 21M14 11l9 10m-1-10-9 10',
   },
   {
     title: 'Main switchboard',
-    body: 'Sized to the calculated load, set, terminated, labelled and inspected.',
-    meta: 'Capacity decided before steel goes in',
+    body: 'The switchboard splits the incoming supply into protected circuits sized for the building’s loads.',
+    icon: 'M6 3h24v30H6zM11 8h14v6H11zM12 20h3m6 0h3M12 24h3m6 0h3M12 28h3m6 0h3',
   },
   {
     title: 'Distribution',
-    body: 'Panels, feeders, transformers, EMT runs and junction boxes across the floor.',
-    meta: 'One schedule per panel',
+    body: 'Feeders carry power to panels across the site. Transformers adjust the voltage where needed.',
+    icon: 'M13 3h10v8H13zM18 11v7M6 24v-6h24v6M18 18v6M2 24h8v8H2zm12 0h8v8h-8zm12 0h8v8h-8z',
   },
   {
-    title: 'Loads on site',
-    body: 'Motors and drives, RTUs, EV chargers, lighting, fire alarm devices.',
-    meta: 'Tested, then energised',
+    title: 'Equipment',
+    body: 'Branch circuits deliver power to machines, lights and chargers. Apex tests each connection before handover.',
+    icon: 'M5 11h19v17H5zM24 14h5v11h-5M29 18h5v3h-5M5 15H2v9h3M10 11V6h9v5M10 16v7m5-7v7m5-7v7M8 28v3m13-3v3M5 31h19',
   },
 ];
 ---
-
-<section id="system" class="scroll-mt-20 overflow-hidden bg-slate py-16 md:py-24">
+<section id="system" class="scroll-mt-20 py-16 md:py-24">
   <div class="wrap">
-    <div class="max-w-3xl">
-      <h2 class="text-3xl font-semibold sm:text-4xl md:text-[2.75rem]">
-        How power reaches your equipment
-      </h2>
-      <p class="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-muted">
-        Every job is a chain: utility, service, switchboard, distribution, loads. Apex sizes each link
-        before installation. That is why the panels are labelled and the cabinets close.
-      </p>
-    </div>
-
-    <ol id="line" class="mt-10 grid lg:mt-14 lg:grid-cols-4">
-      {
-        stages.map((stage, index) => (
-          <li class="relative border-l border-hair pb-8 pl-6 last:pb-2 lg:border-l-0 lg:pb-0 lg:pl-0 lg:pr-6">
-            <span
-              class="absolute -left-[4.5px] top-[26px] h-[9px] w-[9px] rounded-full bg-live lg:left-0 lg:top-[3px]"
-              aria-hidden="true"
-            />
-            <span
-              class="line-seg-v absolute left-0 top-0 h-full w-px bg-live/60 lg:hidden"
-              style={`transition-delay:${index * 50}ms`}
-              aria-hidden="true"
-            />
-            <span
-              class="line-seg absolute left-0 top-0 hidden h-px w-full bg-live/60 lg:block"
-              style={`transition-delay:${index * 50}ms`}
-              aria-hidden="true"
-            />
-            <div class="lg:pt-7">
-              <h3 class="mt-2 max-w-[16ch] text-xl font-semibold tracking-[-0.02em]">{stage.title}</h3>
-              <p class="mt-2 max-w-[32ch] text-[0.9375rem] leading-relaxed text-muted lg:max-w-none">{stage.body}</p>
-              <p class="plate mt-4 max-w-[26ch] text-xs text-muted">{stage.meta}</p>
-            </div>
-          </li>
-        ))
-      }
+    <h2>How power reaches your equipment</h2>
+    <ol>
+      {stages.map(stage => (
+        <li>
+          <div class="symbol" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
+              <path d={stage.icon} />
+            </svg>
+          </div>
+          <div>
+            <h3>{stage.title}</h3>
+            <p>{stage.body}</p>
+          </div>
+        </li>
+      ))}
     </ol>
-
-    <div class="mt-8 flex flex-col gap-3 border-t border-hair pt-5 sm:flex-row sm:items-center sm:justify-between">
-      <p class="plate text-muted">Scope → drawings → permit → install → test → handover</p>
-      <a href="#work" class="text-sm text-concrete underline decoration-live/60 underline-offset-4 hover:text-live">
-        See the record on real sites
-      </a>
-    </div>
   </div>
 </section>
-
 <style>
-  .line-seg {
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 250ms cubic-bezier(0.3, 0.7, 0.2, 1);
+  ol {
+    --size: 3.5rem;
+    --gap: 2rem;
+    display:grid;
+    margin-top:clamp(2rem,4vw,4rem);
+    gap:var(--gap);
   }
-  .line-seg-v {
-    transform: scaleY(0);
-    transform-origin: top;
-    transition: transform 250ms cubic-bezier(0.3, 0.7, 0.2, 1);
+  li {position:relative;display:flex;gap:1.25rem}
+  .symbol {
+    width:var(--size);
+    height:var(--size);
+    flex:none;
+    display:grid;
+    place-items:center;
+    background:var(--color-concrete);
+    color:var(--color-gold);
+    border-radius:50%;
   }
-  :global(#line.in) .line-seg {
-    transform: scaleX(1);
+  li:not(:last-child)::before, li:not(:last-child)::after {
+    content:"";
+    position:absolute;
+    left:calc(var(--size) / 2);
+    bottom:calc(.75rem - var(--gap));
   }
-  :global(#line.in) .line-seg-v {
-    transform: scaleY(1);
+  li:not(:last-child)::before {
+    top:calc(var(--size) + .75rem);
+    border-left:2px solid var(--color-control);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .line-seg,
-    .line-seg-v {
-      transform: none;
+  li:not(:last-child)::after {
+    width:.625rem;
+    height:.625rem;
+    border:solid var(--color-control);
+    border-width:0 2px 2px 0;
+    transform:translate(-40%,0) rotate(45deg);
+  }
+  h3 {font-size:clamp(1.375rem,1.8vw,1.75rem);font-weight:600}
+  p {margin-top:.75rem;line-height:1.5;color:var(--color-muted);font-size:1.0625rem}
+  @media(min-width:60rem) {
+    ol {--size:4rem;grid-template-columns:repeat(4,minmax(0,1fr))}
+    li {display:block}
+    .symbol {margin-bottom:1.5rem}
+    li:not(:last-child)::before, li:not(:last-child)::after {
+      top:calc(var(--size) / 2);
+      bottom:auto;
+      left:auto;
+      right:calc(1rem - var(--gap));
     }
+    li:not(:last-child)::before {
+      left:calc(var(--size) + 1rem);
+      border:0;
+      border-top:2px solid var(--color-control);
+    }
+    li:not(:last-child)::after {transform:translate(0,-40%) rotate(-45deg)}
   }
 </style>

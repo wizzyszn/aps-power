@@ -1,34 +1,21 @@
 ---
+import Logo from "./Logo.astro";
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-hair bg-slate/50">
+<footer class="bg-slate/50">
   <div class="wrap py-12 md:py-16">
     <div class="grid gap-10 md:grid-cols-12">
       <div class="md:col-span-5">
-        <span class="flex items-center gap-3">
-          <img
-            src="/brand/apex-mark.png"
-            width="160"
-            height="219"
-            alt="Apex Power Solution"
-            class="h-11 w-auto"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="flex flex-col leading-none">
-            <span class="text-[1.125rem] font-bold tracking-[0.14em] text-concrete">APEX</span>
-            <span class="plate mt-1 text-xs text-muted">Power Solution</span>
-          </span>
-        </span>
-        <p class="mt-4 max-w-xs text-[0.9375rem] leading-relaxed text-muted">
+        <Logo stacked />
+    <p class="mt-4 max-w-xs text-base leading-relaxed text-muted">
           Commercial, industrial and residential electrical work across Toronto and the GTA.
         </p>
       </div>
 
       <div class="md:col-span-3">
         <p class="plate text-muted">Contact</p>
-        <ul class="mt-3 space-y-2 text-[0.9375rem]">
+        <ul class="mt-3 space-y-2 text-base">
           <li><a href="tel:+19057039110" class="font-mono text-concrete hover:text-live">905 703 9110</a></li>
           <li><a href="mailto:info@1aps.ca" class="text-concrete hover:text-live">info@1aps.ca</a></li>
           <li><a href="#quote" class="text-concrete hover:text-live">Send a scope</a></li>
@@ -37,11 +24,11 @@ const year = new Date().getFullYear();
 
       <div class="md:col-span-2">
         <p class="plate text-muted">Sections</p>
-        <ul class="mt-3 space-y-2 text-[0.9375rem]">
-          <li><a href="#scope" class="text-concrete hover:text-live">Scope</a></li>
+        <ul class="mt-3 space-y-2 text-base">
+          <li><a href="#scope" class="text-concrete hover:text-live">Services</a></li>
           <li><a href="#system" class="text-concrete hover:text-live">How it runs</a></li>
-          <li><a href="#work" class="text-concrete hover:text-live">Work</a></li>
-          <li><a href="#films" class="text-concrete hover:text-live">Site films</a></li>
+          <li><a href="#work" class="text-concrete hover:text-live">Projects</a></li>
+          <li><a href="#films" class="text-concrete hover:text-live">Site videos</a></li>
           <li><a href="#process" class="text-concrete hover:text-live">Process</a></li>
           <li><a href="#load" class="text-concrete hover:text-live">Load check</a></li>
           <li><a href="#faq" class="text-concrete hover:text-live">FAQ</a></li>
@@ -50,7 +37,7 @@ const year = new Date().getFullYear();
 
       <div class="md:col-span-2">
         <p class="plate text-muted">Elsewhere</p>
-        <ul class="mt-3 space-y-2 text-[0.9375rem]">
+        <ul class="mt-3 space-y-2 text-base">
           <li>
             <a href="https://www.instagram.com/apex.power.solution" rel="noopener" target="_blank" class="text-concrete hover:text-live">Instagram</a>
           </li>
@@ -61,7 +48,7 @@ const year = new Date().getFullYear();
       </div>
     </div>
 
-    <div class="mt-10 flex flex-col gap-2 border-t border-hair pt-5 sm:flex-row sm:items-center sm:justify-between">
+    <div class="mt-10 flex flex-col gap-2 pt-5 sm:flex-row sm:items-center sm:justify-between">
       <p class="plate text-xs text-muted">© {year} Apex Power Solution, Ontario, Canada</p>
       <p class="plate text-xs text-muted">Serving Toronto &amp; the GTA</p>
     </div>

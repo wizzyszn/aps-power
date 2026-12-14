@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 204" role="img" aria-label="Apex Power Solution">
+  <defs>
+    <path id="pins" fill-rule="evenodd" d="M570 535 625 503a20 20 0 1 1 6 15l-55 32z
+      M646 496a9 9 0 1 0 .1 0Z
+      M593 590 632 567h39a20 20 0 1 1 2 15h-36l-39 24z
+      M690 561a9 9 0 1 0 .1 0Z
+      M613 634h55a21 21 0 1 1 1 17h-50z
+      M687 633a9 9 0 1 0 .1 0Z"/>
+    <path id="name" fill-rule="evenodd" d="M301 849 343 744h36l42 105h-24l-9-24h-54l-9 24zm39-40h42l-20-50h-3z
+      M432 849V744h55c50 0 50 69 0 69h-32v36zm23-51h26c33 0 33-40 0-40h-26z
+      M540 744h76v16h-54v29h45v13h-45v31h54v16h-76z
+      M631 744h27l26 38 25-38h27l-39 54 39 51h-26l-26-38-26 38h-25l38-51z"/>
+    <path id="o" d="M0 0a13 11 0 1 0 26 0A13 11 0 1 0 0 0Z"/>
+    <g id="descriptor" fill="none">
+      <path d="M294 906v-22h12c12 0 12 12 0 12h-12M359 884l7 22h3l8-20 7 20h3l8-22M424 884h-18v22h18m-18-11h15M435 906v-22h12c12 0 12 12 0 12h-12m11 0 10 10
+        M502 887c-5-6-21-5-21 2s21 4 21 11-15 9-22 3M549 884v22h17M577 884v13q0 9 11 9t11-9v-13M608 884h21m-10 0v22M640 884v22M691 906v-22l23 22v-22"/>
+      <use href="#o" x="324" y="895"/><use href="#o" x="512" y="895"/><use href="#o" x="653" y="895"/>
+    </g>
+  </defs>
+  <g id="emblem" transform="scale(.54) translate(-302 -375)" stroke-linejoin="round">
+    <use href="#pins" x="-6" y="8" fill="#422800" stroke="#100e0b" stroke-width="6"/>
+    <use href="#pins" fill="#ffd326" stroke="#130f0b" stroke-width="4"/>
+    <use href="#pins" fill="none" stroke="#fff6a2" stroke-width="2"/>
+    <path fill="#140f09" stroke="#100d09" stroke-width="4" d="M311 706 429 405 453 387 536 397 638 692 616 705H483l54-70-53-155-66 167 28 34-29 25Z"/>
+    <path fill="#5b3502" d="M312 705 430 406 449 392 331 689ZM336 689h104l-23 14H318ZM505 690h130l-19 13H489ZM484 477l14-43 49 160-14 30Z"/>
+    <path fill="#ffda21" stroke="#fff3a1" stroke-width="3" d="M354 677 465 390 535 398 631 680H517l30-35h34l-82-222-82 206h47l-24 48Z"/>
+    <path fill="#fff18a" d="M465 393 533 400 624 660 544 496 520 479 499 423 473 476 438 465Z"/>
+    <path fill="#b27900" d="M354 677 434 472 461 509 415 631h47l-23 46ZM518 679l28-32 81 31Z"/>
+    <path fill="#784604" d="M355 676 402 557l14 74 23 45Z"/>
+    <path fill="none" stroke="#ffdf60" stroke-width="2" d="M450 391 330 691l-16 13M332 689h109M508 689h125M498 444l61 195"/>
+    <path fill="#140f09" stroke="#100d09" stroke-width="3" d="M558 460 428 621h46l-36 119 140-181-54 10Z"/>
+    <path fill="#ffda21" stroke="#fff49a" stroke-width="2" d="M553 473 479 591h31l-59 129 105-149h-38Z"/>
+    <path fill="#fff6a2" d="M553 473 518 571 555 571 521 608 532 578 511 578Z"/>
+    <path fill="#ac7000" d="M480 590 546 484 495 589ZM452 717l58-126 6 22Z"/>
+    <path fill="none" stroke="#ffe180" stroke-width="1.5" d="M479 591 438 612h48M443 730l55-129"/>
+  </g>
+  <g id="wordmark" transform="translate(-54 -707) scale(.98)" stroke-linejoin="round">
+    <g fill="#151515" stroke="#0a0908" stroke-width="10">
+      <use href="#name" x="-16" y="8"/>
+      <use href="#name" x="-14" y="7"/>
+      <use href="#name" x="-12" y="6"/>
+      <use href="#name" x="-10" y="5"/>
+      <use href="#name" x="-8" y="4"/>
+      <use href="#name" x="-6" y="3"/>
+      <use href="#name" x="-4" y="2"/>
+      <use href="#name" x="-2" y="1"/>
+    </g>
+    <use href="#name" fill="#353536" stroke="#0a0908" stroke-width="10"/>
+    <clipPath id="letters"><use href="#name"/></clipPath>
+    <g clip-path="url(#letters)">
+      <path fill="#625f59" d="M300 740H740v73L300 780Z"/>
+      <path fill="#97948c" d="M300 740h440v40Z"/>
+      <path fill="#222224" d="M300 810 740 845v15H300Z"/>
+    </g>
+    <use href="#name" fill="none" stroke="#fffdf4" stroke-width="2"/>
+    <use href="#descriptor" stroke="#151515" stroke-width="7"/>
+    <use href="#descriptor" stroke="#bbb9b4" stroke-width="1.5"/>
+  </g>
+</svg>

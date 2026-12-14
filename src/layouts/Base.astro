@@ -25,7 +25,7 @@ const schema = {
   telephone: '+1-905-703-9110',
   email: 'info@1aps.ca',
   image: 'https://1aps.ca/img/p1-1600.webp',
-  logo: 'https://1aps.ca/brand/apex-logo@720.png',
+  logo: 'https://1aps.ca/brand/apex.svg',
   priceRange: 'Quoted per project',
   areaServed: [
     'Toronto', 'Mississauga', 'Brampton', 'Vaughan', 'Markham',
@@ -53,12 +53,13 @@ const schema = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href="/fonts/700.ttf" as="font" type="font/ttf" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#0e1013" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <link rel="icon" href="/brand/apex-mark.png" type="image/png" />
+    <link rel="icon" href="/brand/apex-mark.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/brand/apex-mark.png" />
 
     <meta property="og:type" content="website" />

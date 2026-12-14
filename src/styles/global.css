@@ -1,23 +1,43 @@
 @import "tailwindcss";
 
-@theme {
-  --color-ink: #0e1013;
-  --color-slate: #15181d;
-  --color-steel: #232930;
-  --color-hair: #2c333b;
-  --color-concrete: #f2efe7;
-  --color-live: #f2b70c;
-  --color-live-soft: #ffd34d;
-  --color-muted: #9aa4ae;
-  --color-control: #85919c;
+@font-face{font-family:Source;font-weight:400;font-display:swap;src:url(/fonts/400.ttf)}
+@font-face{font-family:Source;font-weight:600;font-display:swap;src:url(/fonts/600.ttf)}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(/fonts/700.ttf)}
 
-  --font-sans: "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+@theme {
+  --color-ink: #ffffff;
+  --color-slate: #f3f4f5;
+  --color-steel: #e6e7e9;
+  --color-hair: #d4d5d7;
+  --color-concrete: #17181a;
+  --color-gold: #ffd326;
+  --color-silver: #d4d5d7;
+  --color-live: #735300;
+  --color-live-soft: #ffe574;
+  --color-muted: #494c50;
+  --color-control: #727579;
+  --font-sans: Source, sans-serif;
+  --font-mono: var(--font-sans);
 }
 
+:root {
+  --display: Barlow, sans-serif;
+  --edge: max(5.5vw, (100vw - 88rem)/2);
+}
+h1,h2 {
+  font-family:var(--display);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:-.015em;
+}
+h2 {font-size:clamp(2.375rem,4vw,4rem);line-height:1!important}
+figcaption h3 {font-size:1.375rem}
+figcaption p {font-size:1rem}
+header {border-bottom:1px solid var(--color-hair)}
+:focus-visible {box-shadow:0 0 0 3px var(--color-ink)}
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -31,8 +51,8 @@
   }
 
   ::selection {
-    background: var(--color-live);
-    color: var(--color-ink);
+    background: var(--color-gold);
+    color: var(--color-concrete);
   }
 
   :focus-visible {
@@ -56,12 +76,12 @@
 @layer components {
   .wrap {
     width: 100%;
-    max-width: 76rem;
+    max-width: none;
     margin-inline: auto;
-    padding-inline: 1.25rem;
+    padding-inline: var(--edge);
   }
   @media (min-width: 768px) {
-    .wrap { padding-inline: 2rem; }
+    .wrap { padding-inline: var(--edge); }
   }
 
 
@@ -92,9 +112,10 @@
   .btn:active { transform: translateY(1px); }
 
   .btn-primary {
-    background: var(--color-live);
-    color: var(--color-ink);
-    border-color: var(--color-live);
+    background: var(--color-gold);
+    color: var(--color-concrete);
+    border-color: var(--color-gold);
+    border-radius: 0;
   }
   .btn-primary:hover { background: var(--color-live-soft); border-color: var(--color-live-soft); }
 
@@ -164,6 +185,57 @@ button:disabled { cursor: wait; }
 p { max-width: 65ch; }
 h2, h3 { line-height: 1.12; }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation:none!important; }
   .btn:active { transform: none; }
+}
+.field {min-width:0;max-width:100%}
+form .grid > div, .wrap > * {min-width:0}
+
+header nav [aria-current], header nav a:hover {
+  text-decoration-color: var(--color-gold);
+  text-decoration-thickness: 3px;
+}
+#scope details[open] {
+  background:var(--color-concrete);
+  color:var(--color-ink);
+}
+#scope details[open] div {color:var(--color-silver)}
+#scope details[open] svg {color:var(--color-gold)}
+#scope details[open] summary:focus-visible, .intro :focus-visible {
+  outline-color:var(--color-gold);
+  box-shadow:0 0 0 3px var(--color-concrete);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {scroll-behavior:smooth}
+  @keyframes settle {
+    from {opacity:0;transform:translateY(10px)}
+  }
+  .intro h1 {animation:settle 320ms ease-out}
+  .intro .pitch p {animation:settle 300ms ease-out 60ms backwards}
+  .intro .pitch .btn {animation:settle 260ms ease-out 120ms backwards}
+  .engineer.arrived {animation:settle 320ms ease-out backwards}
+  .btn svg, nav a svg, [data-stepper] button, .arrows button {
+    transition:transform 180ms ease;
+  }
+  [data-stepper] button:active, .arrows button:active {transform:translateY(2px)}
+  .channel.active .load-name::before {animation:connect 200ms ease-out}
+  @keyframes connect {from {transform:scale(.65);opacity:.4}}
+  details[open] > summary + * {animation:settle 200ms ease-out}
+  @supports (interpolate-size:allow-keywords) and selector(details::details-content) {
+    details {interpolate-size:allow-keywords}
+    details::details-content {
+      overflow:clip;
+      block-size:0;
+      opacity:0;
+      transition:block-size 240ms ease, opacity 180ms ease, content-visibility 240ms allow-discrete;
+    }
+    details[open]::details-content {block-size:auto;opacity:1}
+    details[open] > summary + * {animation:none}
+  }
+  @media (hover:hover) {
+    .btn:hover svg, nav a:hover svg {transform:translateX(3px)}
+    #work figure img {transition:transform 350ms ease-out}
+    #work figure:hover img {transform:scale(1.015)}
+  }
 }

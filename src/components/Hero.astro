@@ -1,19 +1,155 @@
-<section class="wrap grid items-center gap-8 py-12 lg:grid-cols-12 lg:py-16">
-  <div class="lg:col-span-6">
-    <h1 class="text-[2.5rem] font-semibold sm:text-6xl xl:text-[4.25rem]">
-      Commercial and industrial electricians in the GTA
-    </h1>
-    <p class="mt-6 max-w-md text-lg text-muted">
-      From a new panel in a Toronto shop to <span class="rating">600&nbsp;V</span> distribution on a plant floor, Apex installs and tests the circuits that run your equipment.
-    </p>
-    <a href="#scope" class="mt-6 inline-flex items-center gap-3 font-semibold underline underline-offset-4">Explore electrical services ↓</a>
-    <p class="mt-4 text-muted">24/7 service calls <a class="font-mono text-concrete" href="tel:+19057039110">905 703 9110</a></p>
+---
+const shots = [
+  ['p1','Switchboard and transformer','Open switchboard and dry-type transformer in a commercial electrical room'],
+  ['p2','Commercial load centres','Six load centres connected by surface conduit on a block wall'],
+  ['p6','Glass tempering line','Conveyor and control cabinet on the plant floor'],
+];
+---
+<section class="intro">
+  <div class="pitch">
+    <h1>Commercial &amp;<br/>industrial<br/><span>electricians<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M1 14H285L297 3H391"/><circle cx="395" cy="3" r="4"/></svg></span></h1>
+    <p>Licensed electrical work across Toronto and the GTA, from retail fit-outs to 600 V industrial power systems.</p>
+    <a class="btn btn-primary" href="#quote">Request a quote <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"/></svg></a>
   </div>
-  <figure class="lg:col-span-6">
-    <img src="/img/p2-800.webp" srcset="/img/p2-800.webp 800w, /img/p2-1600.webp 1600w"
-      sizes="(min-width: 1024px) 560px, 95vw" width="1600" height="1200"
-      alt="Siemens load centres with surface conduit and labelled feeds on a concrete block wall"
-      class="aspect-[4/3] w-full object-cover lg:aspect-square lg:object-right" fetchpriority="high" />
-    <figcaption class="mt-3 font-mono text-sm text-muted">Commercial distribution, GTA. Load centres on a shared wall.</figcaption>
-  </figure>
+  <div class="showcase" role="region" aria-label="Featured installations" aria-roledescription="carousel">
+    <div class="photos">
+      {shots.map(([id,,alt],i) =>
+        <img src={`/img/${id}-800.webp`} srcset={`/img/${id}-800.webp 800w, /img/${id}-1600.webp 1600w`}
+          sizes="(min-width: 900px) 52vw, 100vw" alt={alt} aria-hidden={i !== 0}
+          fetchpriority={i ? 'low' : 'high'} draggable="false" />
+      )}
+    </div>
+    <div class="controls">
+      <div class="previews">
+        {shots.map(([id,title],i) =>
+          <button aria-label={`Show ${title}`} aria-pressed={i === 0}>
+            <img src={`/img/${id}-800.webp`} width="64" height="48" alt="" />
+          </button>
+        )}
+      </div>
+      <div class="caption" aria-live="polite" aria-atomic="true">
+        {shots.map(([,title],i) => <span hidden={i !== 0}>{title}</span>)}
+      </div>
+      <div class="arrows">
+        {['Previous','Next'].map(label => <button aria-label={label+' installation'}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12H21M13 4l8 8-8 8"/></svg>
+        </button>)}
+      </div>
+    </div>
+  </div>
 </section>
+<script>
+  const gallery = document.querySelector<HTMLElement>('.showcase')!;
+  const photos = gallery.querySelector<HTMLElement>('.photos')!;
+  const previews = gallery.querySelectorAll<HTMLButtonElement>('.previews button');
+  const captions = gallery.querySelectorAll('span');
+  const images = photos.querySelectorAll('img');
+  let position = 0;
+
+  function select(index: number) {
+    position = (index + previews.length) % previews.length;
+    previews.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(position === i));
+      images[i]!.setAttribute('aria-hidden', String(position !== i));
+      captions[i]!.hidden = position !== i;
+    });
+  }
+
+  previews.forEach((button, i) => button.addEventListener('click', () => select(i)));
+  gallery.querySelectorAll('.arrows button').forEach((button, i) =>
+    button.addEventListener('click', () => select(position + (i ? 1 : -1)))
+  );
+  gallery.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    select(position + (event.key === 'ArrowRight' ? 1 : -1));
+    if (event.target instanceof Element && event.target.closest('.previews')) {
+      previews[position]?.focus({ preventScroll: true });
+    }
+  });
+
+  let start: { id: number; x: number; y: number } | undefined;
+  photos.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    start = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    photos.setPointerCapture(event.pointerId);
+  });
+  photos.addEventListener('pointercancel', () => { start = undefined; });
+  photos.addEventListener('pointerup', event => {
+    if (start?.id !== event.pointerId) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    start = undefined;
+    if (Math.abs(dx) > Math.max(40, Math.abs(dy))) select(position + (dx < 0 ? 1 : -1));
+  });
+</script>
+<style>
+  .intro{background:var(--color-concrete);color:var(--color-ink);display:grid}
+  .pitch{padding:clamp(3rem,5vw,6rem) var(--edge)}
+  h1{font-size:clamp(2.5rem,14.75vw,5.75rem);line-height:.95}
+  h1 span{display:inline-block;position:relative}
+  h1 svg{position:absolute;width:100%;top:108%;height:.22em;stroke:var(--color-gold);stroke-width:3;fill:none;overflow:visible}
+  p{margin:2.5rem 0 2rem;font-size:clamp(1.125rem,1.55vw,1.375rem);max-width:43ch;color:var(--color-silver);line-height:1.45}
+  .btn{font-size:1.125rem;gap:2rem;padding:.875rem 1.5rem}
+  .showcase {
+    position:relative;
+    min-height:clamp(22rem,88vw,34rem);
+    container-type:inline-size;
+  }
+  .photos {position:absolute;inset:0;touch-action:pan-y pinch-zoom;cursor:grab}
+  .photos:active {cursor:grabbing}
+  .photos img {
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:opacity 300ms ease;
+    user-select:none;
+  }
+  .photos img[aria-hidden="false"] {opacity:1}
+  .controls {
+    position:absolute;
+    inset:auto 4% 5%;
+    display:flex;
+    align-items:center;
+    gap:1.25rem;
+    background:var(--color-concrete);
+    padding:1rem;
+    border-radius:8px;
+  }
+  .previews,.arrows {display:flex;gap:.5rem}
+  .previews button {
+    width:clamp(2.75rem,10cqw,4.5rem);
+    height:3rem;
+    border-radius:4px;
+    padding:2px;
+    border:2px solid transparent;
+  }
+  .previews img {height:100%;width:100%;object-fit:cover;border-radius:2px}
+  .previews button:hover {border-color:var(--color-ink)}
+  .previews [aria-pressed="true"] {border-color:var(--color-gold)}
+  .caption {font-weight:600;font-size:1.0625rem;line-height:1.2}
+  .arrows {margin-left:auto}
+  .arrows button {
+    display:grid;
+    place-items:center;
+    width:2.75rem;
+    height:2.75rem;
+    border-radius:50%;
+    border:1px solid var(--color-control);
+  }
+  .arrows button:first-child svg {transform:rotate(180deg)}
+  .arrows button:hover {background:var(--color-gold);color:var(--color-concrete);border-color:transparent}
+  @container (max-width: 37rem) {
+    .controls {flex-wrap:wrap;gap:.5rem;padding:.75rem}
+    .caption {order:-1;width:100%;font-size:1rem}
+    .previews,.arrows {gap:.25rem}
+  }
+  @media(min-width:900px){
+    .intro{grid-template-columns:calc(50% - min(2vw, 2rem)) 1fr}
+    .pitch{padding-right:min(3vw,3rem)}
+    h1{font-size:min(6.85vw,6.875rem)}
+    .showcase{min-height:0}
+  }
+</style>

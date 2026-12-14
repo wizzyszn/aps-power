@@ -23,9 +23,9 @@ const description =
   <main id="main">
     <Hero />
     <Scope />
-    <SystemLine />
     <Work />
     <Films />
+    <SystemLine />
     <Process />
     <LoadCheck />
     <About />
@@ -34,26 +34,4 @@ const description =
   </main>
   <Footer />
 
-  <script>
-    const line = document.getElementById('line');
-    if (line) {
-      const reveal = () => line.classList.add('in');
-      if (!('IntersectionObserver' in window)) {
-        reveal();
-      } else {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                reveal();
-                observer.disconnect();
-              }
-            }
-          },
-          { rootMargin: '0px 0px -15% 0px' },
-        );
-        observer.observe(line);
-      }
-    }
-  </script>
 </Base>

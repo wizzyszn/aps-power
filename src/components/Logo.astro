@@ -1,0 +1,13 @@
+---
+const { stacked = false } = Astro.props;
+---
+<a href="/" aria-label="Apex Power Solution, home">
+  {stacked ? (
+    <img width="136" height="152" src="/brand/apex.svg" alt="" />
+  ) : (
+    <img class="horizontal" src="/brand/apex-horizontal.svg" width="190" height="57" alt="" />
+  )}
+</a>
+<style>
+  .horizontal {width:clamp(8.5rem,43vw,11.875rem);height:auto}
+</style>

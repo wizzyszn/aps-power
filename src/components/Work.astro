@@ -1,6 +1,5 @@
 ---
 type Project = {
-  plate: string;
   title: string;
   caption: string;
   sector: string;
@@ -12,7 +11,6 @@ type Project = {
 
 const projects: Project[] = [
   {
-    plate: 'P-01',
     title: 'Switchboard and transformer staged',
     caption: 'Open CPI switchboard section beside a dry-type transformer on a pallet, before setting.',
     sector: 'Commercial',
@@ -22,7 +20,6 @@ const projects: Project[] = [
     ratio: 'aspect-[4/3] md:aspect-[2/1]',
   },
   {
-    plate: 'P-02',
     title: 'Load centre bank on a block wall',
     caption: 'Six Siemens load centres in a row, surface EMT, feeds labelled at each enclosure.',
     sector: 'Commercial',
@@ -32,7 +29,6 @@ const projects: Project[] = [
     ratio: 'aspect-[4/3]',
   },
   {
-    plate: 'P-03',
     title: 'Fire alarm device rough-in',
     caption: 'Device boxes on MC cable above a sprinkler riser, alarm valve and panel in the same room.',
     sector: 'Life safety',
@@ -42,7 +38,6 @@ const projects: Project[] = [
     ratio: 'aspect-[4/3]',
   },
   {
-    plate: 'P-04',
     title: 'Machine control panel',
     caption: 'Spool valves, terminal blocks and numbered ferrules inside a machine control cabinet.',
     sector: 'Industrial',
@@ -52,7 +47,6 @@ const projects: Project[] = [
     ratio: 'aspect-[4/3]',
   },
   {
-    plate: 'P-05',
     title: 'Drive and roller line',
     caption: 'Belt drive, motor and roller shaft under a production line frame, wired and guarded.',
     sector: 'Industrial',
@@ -62,7 +56,6 @@ const projects: Project[] = [
     ratio: 'aspect-[4/3]',
   },
   {
-    plate: 'P-06',
     title: 'Tempering line, plant floor',
     caption: 'Glaston control cabinet, conveyor and mezzanine lighting on a glass tempering line.',
     sector: 'Industrial',
@@ -80,7 +73,7 @@ const projects: Project[] = [
       <div class="max-w-2xl">
         <h2 class="text-3xl font-semibold sm:text-4xl md:text-[2.75rem]">Inside Apex installations</h2>
         <p class="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-muted">
-          Panels, risers and plant floors from the Apex Power Solution feed.
+          See how Apex routes conduit, connects machinery and installs distribution equipment.
         </p>
       </div>
       <a
@@ -114,11 +107,9 @@ const projects: Project[] = [
               />
             </div>
             <figcaption class="mt-3">
-              <div class="flex items-center justify-between gap-3">
-                <span class="plate text-xs text-concrete">{p.plate} / {p.sector}</span>
-              </div>
-              <h3 class="mt-1.5 text-[0.9375rem] font-semibold tracking-[-0.01em]">{p.title}</h3>
-              <p class="mt-1 max-w-[52ch] text-[0.8125rem] leading-snug text-muted">{p.caption}</p>
+
+              <h3 class="mt-1.5 text-base font-semibold tracking-[-0.01em]">{p.title}</h3>
+              <p class="mt-1 max-w-[52ch] text-sm leading-snug text-muted">{p.caption}</p>
             </figcaption>
           </figure>
         ))

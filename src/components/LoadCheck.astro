@@ -20,13 +20,13 @@ const voltages = [
 
 <section id="load" class="scroll-mt-20 py-16 md:py-24">
   <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-14">
-    <div class="lg:col-span-5">
+    <div class="lg:col-span-4">
       <h2 class="text-3xl font-semibold sm:text-4xl">Is the service big enough?</h2>
       <p class="mt-5 max-w-md text-[1.0625rem] leading-relaxed text-muted">
         Add what the building will run. The tool totals the connected load and suggests the next
         standard service size. It takes a minute, and the result travels with your enquiry.
       </p>
-      <ul class="mt-7 space-y-3 text-[0.9375rem] text-muted">
+      <ul class="mt-7 space-y-3 text-base text-muted">
         <li class="flex gap-3">
           <span class="mt-2 h-px w-5 shrink-0 bg-live" aria-hidden="true"></span>
           Works for a house, a shop or a 600&nbsp;V plant upgrade.
@@ -42,35 +42,35 @@ const voltages = [
       </ul>
     </div>
 
-    <div class="lg:col-span-7">
-      <div class="rounded-[4px] border border-hair bg-slate">
-        <div class="flex flex-col gap-3 border-b border-hair p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+    <div class="lg:col-span-8 min-w-0">
+      <div class="board">
+        {['nw','ne','sw','se'].map(corner => <span class={`mount ${corner}`} aria-hidden="true" />)}
+        <div class="panel-head">
           <div>
-            <p class="plate text-concrete">Service &amp; load check</p>
-            <p class="mt-1 text-[0.8125rem] text-muted">Indicative. Not a load calculation.</p>
+            <h3>Service &amp; load check</h3>
+            <p>Estimate only. Apex confirms sizing on site.</p>
           </div>
-          <label class="flex w-full flex-col gap-1 sm:w-auto sm:flex-row sm:items-center sm:gap-2">
-            <span class="plate text-muted">System</span>
-            <select id="load-voltage" class="field !min-h-11 !w-full !py-2 !text-sm sm:!w-auto">
-              {voltages.map((v) => <option value={v.value}>{v.label}</option>)}
+          <label>
+            System
+            <select id="load-voltage">
+              {voltages.map(v => <option value={v.value}>{v.label}</option>)}
             </select>
           </label>
         </div>
 
-        <fieldset class="p-4 sm:p-5">
+        <fieldset>
           <legend class="sr-only">Loads on the site</legend>
-          <ul class="grid gap-1 sm:grid-cols-2 sm:gap-x-5">
+          <ul class="channels">
             {
               loads.map((load) => (
-                <li class="flex items-center justify-between gap-3 border-b border-hair/70 py-2.5 last:border-b-0">
-                  <span class="min-w-0">
-                    <span class="block text-[0.875rem] leading-tight text-concrete">{load.label}</span>
-                    <span class="plate block text-xs text-muted">{load.note}, {load.kw} kW</span>
+                <li class="channel">
+                  <span class="load-name">
+                    {load.label}
+                    <small>{load.note}, {load.kw} kW</small>
                   </span>
-                  <span class="flex shrink-0 items-center gap-1" data-stepper>
+                  <span data-stepper>
                     <button
                       type="button"
-                      class="grid h-11 w-11 place-items-center rounded-[2px] border border-control text-muted hover:border-live hover:text-live"
                       data-step="-1"
                       aria-label={`Remove one ${load.label}`}
                     >−</button>
@@ -84,12 +84,10 @@ const voltages = [
                       value="0"
                       data-kw={load.kw}
                       data-name={load.label}
-                      class="h-11 w-11 rounded-[2px] border border-transparent bg-transparent text-center text-[0.9375rem] tabular-nums text-concrete focus:border-live focus:outline-none"
                       aria-label={`Quantity: ${load.label}`}
                     />
                     <button
                       type="button"
-                      class="grid h-11 w-11 place-items-center rounded-[2px] border border-control text-muted hover:border-live hover:text-live"
                       data-step="1"
                       aria-label={`Add one ${load.label}`}
                     >+</button>
@@ -97,36 +95,24 @@ const voltages = [
                 </li>
               ))
             }
+            <li class="routing" aria-hidden="true">
+              <svg viewBox="0 0 340 60" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M0 8h75l22 22h76l18-18h90l22 22h36M0 17h72l22 22h82l18-18h84l22 22h39M0 26h69l22 22h88l18-18h77l22 22h43M114 12h47l-9 9h-38z"/>
+                {[8,17,26].map(y => <circle cx="5" cy={y} r="3" fill="var(--pcb)"/>)}
+                {[34,43,52].map(y => <circle cx="335" cy={y} r="3" fill="var(--pcb)"/>)}
+              </svg>
+            </li>
           </ul>
         </fieldset>
 
-        <div class="border-t border-hair p-4 sm:p-5">
-          <div class="grid grid-cols-3 gap-3 sm:gap-4">
-            <div>
-              <p class="plate text-xs text-muted">Connected load</p>
-              <p class="mt-1 text-xl font-semibold tabular-nums text-concrete sm:text-2xl">
-                <span id="load-kw">0.0</span><span class="ml-1 text-xs font-normal text-muted sm:text-sm">kW</span>
-              </p>
-            </div>
-            <div>
-              <p class="plate text-xs text-muted">Current</p>
-              <p class="mt-1 text-xl font-semibold tabular-nums text-concrete sm:text-2xl">
-                <span id="load-amps">0</span><span class="ml-1 text-xs font-normal text-muted sm:text-sm">A</span>
-              </p>
-            </div>
-            <div>
-              <p class="plate text-xs text-muted">Suggested service</p>
-              <p class="mt-1 text-xl font-semibold tabular-nums text-live sm:text-2xl">
-                <span id="load-service">—</span>
-              </p>
-            </div>
+        <div>
+          <div class="meter">
+            <div>Connected load<strong><span id="load-kw">0.0</span> kW</strong></div>
+            <div>Current<strong><span id="load-amps">0</span> A</strong></div>
+            <div>Suggested service<strong id="load-service">—</strong></div>
           </div>
-
-          <div class="mt-5 flex flex-col gap-3 border-t border-hair pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <p class="max-w-sm text-[0.75rem] leading-relaxed text-muted" id="load-note">
-              Adds connected loads at 0.9 power factor with 25% spare capacity. Ignores demand
-              factors, motor starting and utility rules.
-            </p>
+          <div class="panel-foot">
+            <p id="load-note">Add a load to start.</p>
             <a href="#quote" id="load-send" class="btn btn-primary shrink-0 !min-h-11 !text-[0.875rem]">
               Send this scope
             </a>
@@ -166,6 +152,7 @@ const voltages = [
     const chosen: string[] = [];
     for (const input of inputs) {
       const qty = Math.max(0, Math.min(20, Number(input.value) || 0));
+      input.closest('.channel')?.classList.toggle('active', qty > 0);
       if (qty > 0) {
         const each = Number(input.dataset.kw);
         kw += qty * each;
@@ -224,3 +211,158 @@ const voltages = [
 
   compute();
 </script>
+
+<style>
+  .board {
+    --pcb:#123d35;
+    --socket:#092c27;
+    --display-bg:#061e1c;
+    --silk:#c6ded6;
+    --trace:#c99c57;
+    --edge-contact:#82a69b;
+    --rail:1.5rem;
+    position:relative;
+    container-type:inline-size;
+    padding:2rem var(--rail);
+    border-radius:12px;
+    background:var(--pcb);
+    color:var(--color-ink);
+    color-scheme:dark;
+  }
+  .mount {
+    position:absolute;
+    width:12px;
+    height:12px;
+    border:3px solid var(--trace);
+    border-radius:50%;
+    background:var(--display-bg);
+  }
+  .nw,.ne {top:10px}
+  .sw,.se {bottom:10px}
+  .nw,.sw {left:10px}
+  .ne,.se {right:10px}
+  .panel-head,.panel-foot,label {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:1rem;
+  }
+  h3 {font-size:1.625rem;font-weight:600;margin-bottom:.25rem}
+  .board p, label, small, .meter {font-size:.9375rem;color:var(--silk);line-height:1.4}
+  label {gap:.5rem}
+  select,button {
+    min-height:44px;
+    border:1px solid var(--edge-contact);
+    border-radius:5px;
+    background:var(--socket);
+    color:var(--color-ink);
+    cursor:pointer;
+  }
+  select {padding:.5rem;font-size:1rem;max-width:100%}
+  .channels {
+    display:grid;
+    gap:.75rem 2rem;
+    margin:1.75rem 0;
+  }
+  .channel {
+    position:relative;
+    background:var(--socket);
+    border:1px solid var(--edge-contact);
+    border-radius:6px;
+    padding:.625rem;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:.5rem;
+  }
+  .channel::before {
+    content:"";
+    position:absolute;
+    left:calc(-1 * var(--rail) - 1px);
+    width:var(--rail);
+    height:2px;
+    background:var(--trace);
+  }
+  .load-name {font-weight:600;line-height:1.15}
+  .load-name::before {
+    content:"";
+    display:inline-block;
+    width:9px;
+    height:9px;
+    margin-right:.5rem;
+    border-radius:50%;
+    border:1px solid var(--edge-contact);
+  }
+  small {display:block;font-size:.875rem;font-weight:400;margin-top:.2rem}
+  [data-stepper] {
+    display:flex;
+    flex:none;
+    background:var(--display-bg);
+    border-radius:5px;
+  }
+  button {font-size:1.375rem;background:var(--pcb)}
+  input {
+    appearance:textfield;
+    width:2.5rem;
+    height:44px;
+    text-align:center;
+    font-weight:600;
+    font-size:1.125rem;
+    font-variant-numeric:tabular-nums;
+  }
+  input::-webkit-inner-spin-button, input::-webkit-outer-spin-button {-webkit-appearance:none;margin:0}
+  .active {border-color:var(--color-gold)}
+  .active input,#load-service {color:var(--color-gold)}
+  .active .load-name::before,button:hover,button:active {
+    background:var(--color-gold);
+    color:var(--color-concrete);
+    border-color:var(--color-gold);
+  }
+  .board :focus-visible {outline:2px solid var(--color-ink);outline-offset:2px;box-shadow:none}
+  .routing {display:none;color:var(--trace)}
+  .meter {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1rem;
+    padding:1.25rem;
+    border:1px solid var(--edge-contact);
+    background:var(--display-bg);
+    border-radius:6px;
+  }
+  strong {
+    display:block;
+    color:var(--color-ink);
+    font-size:clamp(1.375rem,4cqw,2rem);
+    font-weight:600;
+    font-variant-numeric:tabular-nums;
+  }
+  .panel-foot {margin-top:1.25rem}
+  #load-note {flex:1 1 16rem}
+  @container (min-width:43rem) {
+    .channels {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .channel:nth-child(even)::before {left:auto;right:calc(-1 * var(--rail) - 1px)}
+    .channel:nth-child(odd)::after {
+      content:"";
+      position:absolute;
+      left:calc(100% + 1px);
+      width:2rem;
+      height:2px;
+      background:var(--trace);
+      pointer-events:none;
+    }
+    .channel:nth-last-child(2)::after {display:none}
+    .routing {display:grid;align-items:center}
+  }
+  @container (max-width:28rem) {
+    .channel {flex-wrap:wrap}
+    [data-stepper] {margin-left:auto}
+    .meter {grid-template-columns:1fr;gap:.5rem;padding:1rem}
+    .meter div {display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+    strong {font-size:1.25rem}
+    .panel-foot .btn {width:100%}
+  }
+  @media(max-width:480px) {
+    .board {--rail:1rem}
+  }
+</style>
